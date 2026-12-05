@@ -1,0 +1,9 @@
+HAP sha256:
+2be1b9f9078666459397008e4a10a57fd1c2f62595dd1b68155fe31dd88c3c37  router-x-signed.hap
+unsigned sha256:
+d6a2de49aac20e4f955df5c32ef87e588eabf4421daf38f3f646c2372703974d  local-build/entry-default-unsigned.hap
+
+device:
+emulator 
+OpenHarmony-6.0.0.47 
+emulator 6.0.0.48(SP1DEVC00E47R4P11log) 

@@ -1,0 +1,1282 @@
+{
+  "appId": "touristappid",
+  "endpoint": "ws://127.0.0.1:9423",
+  "tool": {
+    "version": "1.06.2504030",
+    "SDKVersion": "3.18.1"
+  },
+  "systemInfo": {
+    "brand": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "system": "iOS 10.0.1",
+    "platform": "devtools",
+    "benchmarkLevel": -1,
+    "pixelRatio": 3,
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 671,
+    "statusBarHeight": 47,
+    "safeArea": {
+      "top": 47,
+      "left": 0,
+      "right": 390,
+      "bottom": 810,
+      "width": 390,
+      "height": 763
+    },
+    "language": "zh_CN",
+    "version": "8.0.5",
+    "fontSizeSetting": 16,
+    "SDKVersion": "3.18.1",
+    "host": {
+      "env": "WeChat"
+    },
+    "enableDebug": false,
+    "mode": "default",
+    "deviceOrientation": "portrait",
+    "bluetoothEnabled": true,
+    "locationEnabled": true,
+    "wifiEnabled": true,
+    "albumAuthorized": true,
+    "cameraAuthorized": true,
+    "locationAuthorized": true,
+    "microphoneAuthorized": true,
+    "notificationAuthorized": true,
+    "notificationAlertAuthorized": true,
+    "notificationBadgeAuthorized": true,
+    "notificationSoundAuthorized": true,
+    "phoneCalendarAuthorized": true,
+    "bluetoothAuthorized": true,
+    "locationReducedAccuracy": true,
+    "devicePixelRatio": 3
+  },
+  "results": [
+    {
+      "name": "cold launch and first load",
+      "status": "passed",
+      "detail": {
+        "route": "pages/home/index",
+        "options": {},
+        "current": "/pages/home/index",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2"
+          ],
+          "result": "",
+          "error": "",
+          "onLoadRoute": "",
+          "afterSyncRoute": "",
+          "startupQuery": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 0,
+            "enter": 0,
+            "resolve": 0,
+            "after": 1
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "options": {},
+            "pageId": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "native switchTab control",
+      "status": "passed",
+      "attempt": 1,
+      "detail": {
+        "route": "pages/tab/index",
+        "options": {},
+        "current": "/pages/tab/index",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2",
+            "tab-load:/pages/home/index:tab-3",
+            "tab-show:/pages/home/index:tab-3",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-3"
+          ],
+          "result": "",
+          "error": "",
+          "onLoadRoute": "",
+          "afterSyncRoute": "",
+          "startupQuery": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 0,
+            "enter": 0,
+            "resolve": 0,
+            "after": 2
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/tab/index",
+            "options": {},
+            "pageId": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "pushTab and native tab switch",
+      "status": "passed",
+      "attempt": 1,
+      "detail": {
+        "tab": {
+          "route": "pages/tab/index",
+          "options": {},
+          "current": "/pages/tab/index",
+          "state": {
+            "trace": [
+              "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+              "home-load:/:home-1",
+              "home-show:/:home-1",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-1",
+              "home-load:/pages/home/index:home-2",
+              "home-show:/pages/home/index:home-2",
+              "home-ready:/pages/home/index:home-2",
+              "tab-load:/pages/home/index:tab-3",
+              "tab-show:/pages/home/index:tab-3",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-3",
+              "home-load:/pages/tab/index:home-4",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-4",
+              "before:/pages/tab/index:/pages/home/index",
+              "before-resolve:/pages/tab/index:/pages/home/index",
+              "tab-load:/pages/home/index:tab-5",
+              "tab-show:/pages/home/index:tab-5",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-5"
+            ],
+            "result": "success",
+            "error": "",
+            "onLoadRoute": "",
+            "afterSyncRoute": "",
+            "startupQuery": "{}",
+            "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "counts": {
+              "before": 1,
+              "enter": 0,
+              "resolve": 1,
+              "after": 4
+            }
+          },
+          "pages": [
+            {
+              "route": "pages/tab/index",
+              "options": {},
+              "pageId": 6
+            }
+          ]
+        },
+        "home": {
+          "route": "pages/home/index",
+          "options": {},
+          "current": "/pages/home/index",
+          "state": {
+            "trace": [
+              "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+              "home-load:/:home-1",
+              "home-show:/:home-1",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-1",
+              "home-load:/pages/home/index:home-2",
+              "home-show:/pages/home/index:home-2",
+              "home-ready:/pages/home/index:home-2",
+              "tab-load:/pages/home/index:tab-3",
+              "tab-show:/pages/home/index:tab-3",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-3",
+              "home-load:/pages/tab/index:home-4",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-4",
+              "before:/pages/tab/index:/pages/home/index",
+              "before-resolve:/pages/tab/index:/pages/home/index",
+              "tab-load:/pages/home/index:tab-5",
+              "tab-show:/pages/home/index:tab-5",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-5",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index"
+            ],
+            "result": "success",
+            "error": "",
+            "onLoadRoute": "",
+            "afterSyncRoute": "",
+            "startupQuery": "{}",
+            "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "counts": {
+              "before": 1,
+              "enter": 0,
+              "resolve": 1,
+              "after": 5
+            }
+          },
+          "pages": [
+            {
+              "route": "pages/home/index",
+              "options": {},
+              "pageId": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "async guard push with encoded params and syncRoute",
+      "status": "passed",
+      "detail": {
+        "route": "pages/detail/index",
+        "options": {
+          "id": "1",
+          "text": "%E4%B8%AD%E6%96%87%25%26",
+          "wait": "1"
+        },
+        "current": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2",
+            "tab-load:/pages/home/index:tab-3",
+            "tab-show:/pages/home/index:tab-3",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-3",
+            "home-load:/pages/tab/index:home-4",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-4",
+            "before:/pages/tab/index:/pages/home/index",
+            "before-resolve:/pages/tab/index:/pages/home/index",
+            "tab-load:/pages/home/index:tab-5",
+            "tab-show:/pages/home/index:tab-5",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-5",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "detail-load-before-sync:/pages/home/index:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6"
+          ],
+          "result": "success",
+          "error": "",
+          "onLoadRoute": "/pages/home/index",
+          "afterSyncRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+          "startupQuery": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 2,
+            "enter": 1,
+            "resolve": 2,
+            "after": 6
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "options": {},
+            "pageId": 5
+          },
+          {
+            "route": "pages/detail/index",
+            "options": {
+              "id": "1",
+              "text": "%E4%B8%AD%E6%96%87%25%26",
+              "wait": "1"
+            },
+            "pageId": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "same path with new params",
+      "status": "passed",
+      "detail": {
+        "route": "pages/detail/index",
+        "options": {
+          "id": "2"
+        },
+        "current": "/pages/detail/index?id=2",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2",
+            "tab-load:/pages/home/index:tab-3",
+            "tab-show:/pages/home/index:tab-3",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-3",
+            "home-load:/pages/tab/index:home-4",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-4",
+            "before:/pages/tab/index:/pages/home/index",
+            "before-resolve:/pages/tab/index:/pages/home/index",
+            "tab-load:/pages/home/index:tab-5",
+            "tab-show:/pages/home/index:tab-5",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-5",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "detail-load-before-sync:/pages/home/index:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+            "after:/pages/detail/index?id=2",
+            "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+            "detail-show:/pages/detail/index?id=2:detail-7",
+            "detail-ready:/pages/detail/index?id=2:detail-7"
+          ],
+          "result": "success",
+          "error": "",
+          "onLoadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+          "afterSyncRoute": "/pages/detail/index?id=2",
+          "startupQuery": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 3,
+            "enter": 1,
+            "resolve": 3,
+            "after": 7
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "options": {},
+            "pageId": 5
+          },
+          {
+            "route": "pages/detail/index",
+            "options": {
+              "id": "1",
+              "text": "%E4%B8%AD%E6%96%87%25%26",
+              "wait": "1"
+            },
+            "pageId": 7
+          },
+          {
+            "route": "pages/detail/index",
+            "options": {
+              "id": "2"
+            },
+            "pageId": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "replace to subpackage and back",
+      "status": "passed",
+      "detail": {
+        "replaced": {
+          "route": "sub/target",
+          "options": {
+            "from": "replace"
+          },
+          "current": "/sub/target?from=replace",
+          "state": {
+            "trace": [
+              "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+              "home-load:/:home-1",
+              "home-show:/:home-1",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-1",
+              "home-load:/pages/home/index:home-2",
+              "home-show:/pages/home/index:home-2",
+              "home-ready:/pages/home/index:home-2",
+              "tab-load:/pages/home/index:tab-3",
+              "tab-show:/pages/home/index:tab-3",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-3",
+              "home-load:/pages/tab/index:home-4",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-4",
+              "before:/pages/tab/index:/pages/home/index",
+              "before-resolve:/pages/tab/index:/pages/home/index",
+              "tab-load:/pages/home/index:tab-5",
+              "tab-show:/pages/home/index:tab-5",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-5",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "detail-load-before-sync:/pages/home/index:detail-6",
+              "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+              "after:/pages/detail/index?id=2",
+              "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+              "detail-show:/pages/detail/index?id=2:detail-7",
+              "detail-ready:/pages/detail/index?id=2:detail-7",
+              "before:/sub/target?from=replace:/pages/detail/index?id=2",
+              "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+              "detail-unload:/pages/detail/index?id=2:detail-7",
+              "target-load:/pages/detail/index?id=2:target-8",
+              "target-show:/pages/detail/index?id=2:target-8",
+              "after:/sub/target?from=replace",
+              "target-ready:/sub/target?from=replace:target-8"
+            ],
+            "result": "success",
+            "error": "",
+            "onLoadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "afterSyncRoute": "/pages/detail/index?id=2",
+            "startupQuery": "{}",
+            "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "counts": {
+              "before": 4,
+              "enter": 1,
+              "resolve": 4,
+              "after": 8
+            }
+          },
+          "pages": [
+            {
+              "route": "pages/home/index",
+              "options": {},
+              "pageId": 5
+            },
+            {
+              "route": "pages/detail/index",
+              "options": {
+                "id": "1",
+                "text": "%E4%B8%AD%E6%96%87%25%26",
+                "wait": "1"
+              },
+              "pageId": 7
+            },
+            {
+              "route": "sub/target",
+              "options": {
+                "from": "replace"
+              },
+              "pageId": 9
+            }
+          ]
+        },
+        "back": {
+          "route": "pages/detail/index",
+          "options": {
+            "id": "1",
+            "text": "%E4%B8%AD%E6%96%87%25%26",
+            "wait": "1"
+          },
+          "current": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+          "state": {
+            "trace": [
+              "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+              "home-load:/:home-1",
+              "home-show:/:home-1",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-1",
+              "home-load:/pages/home/index:home-2",
+              "home-show:/pages/home/index:home-2",
+              "home-ready:/pages/home/index:home-2",
+              "tab-load:/pages/home/index:tab-3",
+              "tab-show:/pages/home/index:tab-3",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-3",
+              "home-load:/pages/tab/index:home-4",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-4",
+              "before:/pages/tab/index:/pages/home/index",
+              "before-resolve:/pages/tab/index:/pages/home/index",
+              "tab-load:/pages/home/index:tab-5",
+              "tab-show:/pages/home/index:tab-5",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-5",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "detail-load-before-sync:/pages/home/index:detail-6",
+              "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+              "after:/pages/detail/index?id=2",
+              "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+              "detail-show:/pages/detail/index?id=2:detail-7",
+              "detail-ready:/pages/detail/index?id=2:detail-7",
+              "before:/sub/target?from=replace:/pages/detail/index?id=2",
+              "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+              "detail-unload:/pages/detail/index?id=2:detail-7",
+              "target-load:/pages/detail/index?id=2:target-8",
+              "target-show:/pages/detail/index?id=2:target-8",
+              "after:/sub/target?from=replace",
+              "target-ready:/sub/target?from=replace:target-8",
+              "target-unload:/sub/target?from=replace:target-8",
+              "detail-show:/sub/target?from=replace:detail-6",
+              "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1"
+            ],
+            "result": "success",
+            "error": "",
+            "onLoadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "afterSyncRoute": "/pages/detail/index?id=2",
+            "startupQuery": "{}",
+            "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "counts": {
+              "before": 4,
+              "enter": 1,
+              "resolve": 4,
+              "after": 9
+            }
+          },
+          "pages": [
+            {
+              "route": "pages/home/index",
+              "options": {},
+              "pageId": 5
+            },
+            {
+              "route": "pages/detail/index",
+              "options": {
+                "id": "1",
+                "text": "%E4%B8%AD%E6%96%87%25%26",
+                "wait": "1"
+              },
+              "pageId": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "cancel async navigation",
+      "status": "passed",
+      "detail": {
+        "route": "pages/home/index",
+        "options": {},
+        "current": "/pages/home/index",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2",
+            "tab-load:/pages/home/index:tab-3",
+            "tab-show:/pages/home/index:tab-3",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-3",
+            "home-load:/pages/tab/index:home-4",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-4",
+            "before:/pages/tab/index:/pages/home/index",
+            "before-resolve:/pages/tab/index:/pages/home/index",
+            "tab-load:/pages/home/index:tab-5",
+            "tab-show:/pages/home/index:tab-5",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-5",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "detail-load-before-sync:/pages/home/index:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+            "after:/pages/detail/index?id=2",
+            "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+            "detail-show:/pages/detail/index?id=2:detail-7",
+            "detail-ready:/pages/detail/index?id=2:detail-7",
+            "before:/sub/target?from=replace:/pages/detail/index?id=2",
+            "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+            "detail-unload:/pages/detail/index?id=2:detail-7",
+            "target-load:/pages/detail/index?id=2:target-8",
+            "target-show:/pages/detail/index?id=2:target-8",
+            "after:/sub/target?from=replace",
+            "target-ready:/sub/target?from=replace:target-8",
+            "target-unload:/sub/target?from=replace:target-8",
+            "detail-show:/sub/target?from=replace:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "home-load:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "home-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-9",
+            "before:/pages/detail/index?cancel=1:/pages/home/index"
+          ],
+          "result": "NavigationCancelled",
+          "error": "Error: NavigationCancelled\n    at i (http://127.0.0.1:14421/appservice/common/vendor.js:5969:59)",
+          "onLoadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+          "afterSyncRoute": "/pages/detail/index?id=2",
+          "startupQuery": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 5,
+            "enter": 1,
+            "resolve": 4,
+            "after": 10
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "options": {},
+            "pageId": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "guard redirect to subpackage",
+      "status": "passed",
+      "detail": {
+        "route": "sub/target",
+        "options": {
+          "from": "guard"
+        },
+        "current": "/sub/target?from=guard",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2",
+            "tab-load:/pages/home/index:tab-3",
+            "tab-show:/pages/home/index:tab-3",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-3",
+            "home-load:/pages/tab/index:home-4",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-4",
+            "before:/pages/tab/index:/pages/home/index",
+            "before-resolve:/pages/tab/index:/pages/home/index",
+            "tab-load:/pages/home/index:tab-5",
+            "tab-show:/pages/home/index:tab-5",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-5",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "detail-load-before-sync:/pages/home/index:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+            "after:/pages/detail/index?id=2",
+            "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+            "detail-show:/pages/detail/index?id=2:detail-7",
+            "detail-ready:/pages/detail/index?id=2:detail-7",
+            "before:/sub/target?from=replace:/pages/detail/index?id=2",
+            "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+            "detail-unload:/pages/detail/index?id=2:detail-7",
+            "target-load:/pages/detail/index?id=2:target-8",
+            "target-show:/pages/detail/index?id=2:target-8",
+            "after:/sub/target?from=replace",
+            "target-ready:/sub/target?from=replace:target-8",
+            "target-unload:/sub/target?from=replace:target-8",
+            "detail-show:/sub/target?from=replace:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "home-load:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "home-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-9",
+            "before:/pages/detail/index?cancel=1:/pages/home/index",
+            "before:/pages/detail/index?redirect=1:/pages/home/index",
+            "before:/sub/target?from=guard:/pages/home/index",
+            "before-resolve:/sub/target?from=guard:/pages/home/index",
+            "target-load:/pages/home/index:target-10",
+            "target-show:/pages/home/index:target-10",
+            "after:/sub/target?from=guard",
+            "target-ready:/sub/target?from=guard:target-10"
+          ],
+          "result": "success",
+          "error": "",
+          "onLoadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+          "afterSyncRoute": "/pages/detail/index?id=2",
+          "startupQuery": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 7,
+            "enter": 1,
+            "resolve": 5,
+            "after": 11
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "options": {},
+            "pageId": 10
+          },
+          {
+            "route": "sub/target",
+            "options": {
+              "from": "guard"
+            },
+            "pageId": 11
+          }
+        ]
+      }
+    },
+    {
+      "name": "direct uni navigation",
+      "status": "passed",
+      "detail": {
+        "route": "pages/detail/index",
+        "options": {
+          "id": "native"
+        },
+        "current": "/pages/detail/index?id=native",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2",
+            "tab-load:/pages/home/index:tab-3",
+            "tab-show:/pages/home/index:tab-3",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-3",
+            "home-load:/pages/tab/index:home-4",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-4",
+            "before:/pages/tab/index:/pages/home/index",
+            "before-resolve:/pages/tab/index:/pages/home/index",
+            "tab-load:/pages/home/index:tab-5",
+            "tab-show:/pages/home/index:tab-5",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-5",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "detail-load-before-sync:/pages/home/index:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+            "after:/pages/detail/index?id=2",
+            "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+            "detail-show:/pages/detail/index?id=2:detail-7",
+            "detail-ready:/pages/detail/index?id=2:detail-7",
+            "before:/sub/target?from=replace:/pages/detail/index?id=2",
+            "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+            "detail-unload:/pages/detail/index?id=2:detail-7",
+            "target-load:/pages/detail/index?id=2:target-8",
+            "target-show:/pages/detail/index?id=2:target-8",
+            "after:/sub/target?from=replace",
+            "target-ready:/sub/target?from=replace:target-8",
+            "target-unload:/sub/target?from=replace:target-8",
+            "detail-show:/sub/target?from=replace:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "home-load:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "home-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-9",
+            "before:/pages/detail/index?cancel=1:/pages/home/index",
+            "before:/pages/detail/index?redirect=1:/pages/home/index",
+            "before:/sub/target?from=guard:/pages/home/index",
+            "before-resolve:/sub/target?from=guard:/pages/home/index",
+            "target-load:/pages/home/index:target-10",
+            "target-show:/pages/home/index:target-10",
+            "after:/sub/target?from=guard",
+            "target-ready:/sub/target?from=guard:target-10",
+            "target-unload:/sub/target?from=guard:target-10",
+            "home-load:/sub/target?from=guard:home-11",
+            "home-show:/sub/target?from=guard:home-11",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-11",
+            "detail-load-before-sync:/pages/home/index:detail-12",
+            "after:/pages/detail/index?id=native",
+            "detail-load-after-sync:/pages/detail/index?id=native:detail-12",
+            "detail-show:/pages/detail/index?id=native:detail-12"
+          ],
+          "result": "success",
+          "error": "",
+          "onLoadRoute": "/pages/home/index",
+          "afterSyncRoute": "/pages/detail/index?id=native",
+          "startupQuery": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 7,
+            "enter": 1,
+            "resolve": 5,
+            "after": 13
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "options": {},
+            "pageId": 12
+          },
+          {
+            "route": "pages/detail/index",
+            "options": {
+              "id": "native"
+            },
+            "pageId": 13
+          }
+        ]
+      }
+    },
+    {
+      "name": "native navigateTo and return",
+      "status": "passed",
+      "detail": {
+        "target": {
+          "route": "sub/target",
+          "options": {
+            "from": "navigator"
+          },
+          "current": "/sub/target?from=navigator",
+          "state": {
+            "trace": [
+              "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+              "home-load:/:home-1",
+              "home-show:/:home-1",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-1",
+              "home-load:/pages/home/index:home-2",
+              "home-show:/pages/home/index:home-2",
+              "home-ready:/pages/home/index:home-2",
+              "tab-load:/pages/home/index:tab-3",
+              "tab-show:/pages/home/index:tab-3",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-3",
+              "home-load:/pages/tab/index:home-4",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-4",
+              "before:/pages/tab/index:/pages/home/index",
+              "before-resolve:/pages/tab/index:/pages/home/index",
+              "tab-load:/pages/home/index:tab-5",
+              "tab-show:/pages/home/index:tab-5",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-5",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "detail-load-before-sync:/pages/home/index:detail-6",
+              "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+              "after:/pages/detail/index?id=2",
+              "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+              "detail-show:/pages/detail/index?id=2:detail-7",
+              "detail-ready:/pages/detail/index?id=2:detail-7",
+              "before:/sub/target?from=replace:/pages/detail/index?id=2",
+              "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+              "detail-unload:/pages/detail/index?id=2:detail-7",
+              "target-load:/pages/detail/index?id=2:target-8",
+              "target-show:/pages/detail/index?id=2:target-8",
+              "after:/sub/target?from=replace",
+              "target-ready:/sub/target?from=replace:target-8",
+              "target-unload:/sub/target?from=replace:target-8",
+              "detail-show:/sub/target?from=replace:detail-6",
+              "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "home-load:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+              "home-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-9",
+              "before:/pages/detail/index?cancel=1:/pages/home/index",
+              "before:/pages/detail/index?redirect=1:/pages/home/index",
+              "before:/sub/target?from=guard:/pages/home/index",
+              "before-resolve:/sub/target?from=guard:/pages/home/index",
+              "target-load:/pages/home/index:target-10",
+              "target-show:/pages/home/index:target-10",
+              "after:/sub/target?from=guard",
+              "target-ready:/sub/target?from=guard:target-10",
+              "target-unload:/sub/target?from=guard:target-10",
+              "home-load:/sub/target?from=guard:home-11",
+              "home-show:/sub/target?from=guard:home-11",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-11",
+              "detail-load-before-sync:/pages/home/index:detail-12",
+              "after:/pages/detail/index?id=native",
+              "detail-load-after-sync:/pages/detail/index?id=native:detail-12",
+              "detail-show:/pages/detail/index?id=native:detail-12",
+              "detail-ready:/pages/detail/index?id=native:detail-12",
+              "detail-unload:/pages/detail/index?id=native:detail-12",
+              "home-load:/pages/detail/index?id=native:home-13",
+              "home-show:/pages/detail/index?id=native:home-13",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-13",
+              "target-load:/pages/home/index:target-14",
+              "target-show:/pages/home/index:target-14",
+              "after:/sub/target?from=navigator",
+              "target-ready:/sub/target?from=navigator:target-14"
+            ],
+            "result": "success",
+            "error": "",
+            "onLoadRoute": "/pages/home/index",
+            "afterSyncRoute": "/pages/detail/index?id=native",
+            "startupQuery": "{}",
+            "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "counts": {
+              "before": 7,
+              "enter": 1,
+              "resolve": 5,
+              "after": 15
+            }
+          },
+          "pages": [
+            {
+              "route": "pages/home/index",
+              "options": {},
+              "pageId": 15
+            },
+            {
+              "route": "sub/target",
+              "options": {
+                "from": "navigator"
+              },
+              "pageId": 16
+            }
+          ]
+        },
+        "home": {
+          "route": "pages/home/index",
+          "options": {},
+          "current": "/pages/home/index",
+          "state": {
+            "trace": [
+              "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+              "home-load:/:home-1",
+              "home-show:/:home-1",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-1",
+              "home-load:/pages/home/index:home-2",
+              "home-show:/pages/home/index:home-2",
+              "home-ready:/pages/home/index:home-2",
+              "tab-load:/pages/home/index:tab-3",
+              "tab-show:/pages/home/index:tab-3",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-3",
+              "home-load:/pages/tab/index:home-4",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-4",
+              "before:/pages/tab/index:/pages/home/index",
+              "before-resolve:/pages/tab/index:/pages/home/index",
+              "tab-load:/pages/home/index:tab-5",
+              "tab-show:/pages/home/index:tab-5",
+              "after:/pages/tab/index",
+              "tab-ready:/pages/tab/index:tab-5",
+              "home-show:/pages/tab/index:home-4",
+              "after:/pages/home/index",
+              "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+              "detail-load-before-sync:/pages/home/index:detail-6",
+              "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+              "after:/pages/detail/index?id=2",
+              "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+              "detail-show:/pages/detail/index?id=2:detail-7",
+              "detail-ready:/pages/detail/index?id=2:detail-7",
+              "before:/sub/target?from=replace:/pages/detail/index?id=2",
+              "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+              "detail-unload:/pages/detail/index?id=2:detail-7",
+              "target-load:/pages/detail/index?id=2:target-8",
+              "target-show:/pages/detail/index?id=2:target-8",
+              "after:/sub/target?from=replace",
+              "target-ready:/sub/target?from=replace:target-8",
+              "target-unload:/sub/target?from=replace:target-8",
+              "detail-show:/sub/target?from=replace:detail-6",
+              "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+              "detail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+              "home-load:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+              "home-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-9",
+              "before:/pages/detail/index?cancel=1:/pages/home/index",
+              "before:/pages/detail/index?redirect=1:/pages/home/index",
+              "before:/sub/target?from=guard:/pages/home/index",
+              "before-resolve:/sub/target?from=guard:/pages/home/index",
+              "target-load:/pages/home/index:target-10",
+              "target-show:/pages/home/index:target-10",
+              "after:/sub/target?from=guard",
+              "target-ready:/sub/target?from=guard:target-10",
+              "target-unload:/sub/target?from=guard:target-10",
+              "home-load:/sub/target?from=guard:home-11",
+              "home-show:/sub/target?from=guard:home-11",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-11",
+              "detail-load-before-sync:/pages/home/index:detail-12",
+              "after:/pages/detail/index?id=native",
+              "detail-load-after-sync:/pages/detail/index?id=native:detail-12",
+              "detail-show:/pages/detail/index?id=native:detail-12",
+              "detail-ready:/pages/detail/index?id=native:detail-12",
+              "detail-unload:/pages/detail/index?id=native:detail-12",
+              "home-load:/pages/detail/index?id=native:home-13",
+              "home-show:/pages/detail/index?id=native:home-13",
+              "after:/pages/home/index",
+              "home-ready:/pages/home/index:home-13",
+              "target-load:/pages/home/index:target-14",
+              "target-show:/pages/home/index:target-14",
+              "after:/sub/target?from=navigator",
+              "target-ready:/sub/target?from=navigator:target-14",
+              "target-unload:/sub/target?from=navigator:target-14",
+              "home-show:/sub/target?from=navigator:home-13",
+              "after:/pages/home/index"
+            ],
+            "result": "success",
+            "error": "",
+            "onLoadRoute": "/pages/home/index",
+            "afterSyncRoute": "/pages/detail/index?id=native",
+            "startupQuery": "{}",
+            "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "counts": {
+              "before": 7,
+              "enter": 1,
+              "resolve": 5,
+              "after": 16
+            }
+          },
+          "pages": [
+            {
+              "route": "pages/home/index",
+              "options": {},
+              "pageId": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "startup query direct entry",
+      "status": "passed",
+      "detail": {
+        "route": "pages/home/index",
+        "options": {
+          "from": "direct",
+          "text": "%E4%B8%AD%E6%96%87%25%26"
+        },
+        "current": "/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26",
+        "state": {
+          "trace": [
+            "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+            "home-load:/:home-1",
+            "home-show:/:home-1",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-1",
+            "home-load:/pages/home/index:home-2",
+            "home-show:/pages/home/index:home-2",
+            "home-ready:/pages/home/index:home-2",
+            "tab-load:/pages/home/index:tab-3",
+            "tab-show:/pages/home/index:tab-3",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-3",
+            "home-load:/pages/tab/index:home-4",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-4",
+            "before:/pages/tab/index:/pages/home/index",
+            "before-resolve:/pages/tab/index:/pages/home/index",
+            "tab-load:/pages/home/index:tab-5",
+            "tab-show:/pages/home/index:tab-5",
+            "after:/pages/tab/index",
+            "tab-ready:/pages/tab/index:tab-5",
+            "home-show:/pages/tab/index:home-4",
+            "after:/pages/home/index",
+            "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index",
+            "detail-load-before-sync:/pages/home/index:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-7",
+            "after:/pages/detail/index?id=2",
+            "detail-load-after-sync:/pages/detail/index?id=2:detail-7",
+            "detail-show:/pages/detail/index?id=2:detail-7",
+            "detail-ready:/pages/detail/index?id=2:detail-7",
+            "before:/sub/target?from=replace:/pages/detail/index?id=2",
+            "before-resolve:/sub/target?from=replace:/pages/detail/index?id=2",
+            "detail-unload:/pages/detail/index?id=2:detail-7",
+            "target-load:/pages/detail/index?id=2:target-8",
+            "target-show:/pages/detail/index?id=2:target-8",
+            "after:/sub/target?from=replace",
+            "target-ready:/sub/target?from=replace:target-8",
+            "target-unload:/sub/target?from=replace:target-8",
+            "detail-show:/sub/target?from=replace:detail-6",
+            "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+            "detail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-6",
+            "home-load:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "home-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:home-9",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-9",
+            "before:/pages/detail/index?cancel=1:/pages/home/index",
+            "before:/pages/detail/index?redirect=1:/pages/home/index",
+            "before:/sub/target?from=guard:/pages/home/index",
+            "before-resolve:/sub/target?from=guard:/pages/home/index",
+            "target-load:/pages/home/index:target-10",
+            "target-show:/pages/home/index:target-10",
+            "after:/sub/target?from=guard",
+            "target-ready:/sub/target?from=guard:target-10",
+            "target-unload:/sub/target?from=guard:target-10",
+            "home-load:/sub/target?from=guard:home-11",
+            "home-show:/sub/target?from=guard:home-11",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-11",
+            "detail-load-before-sync:/pages/home/index:detail-12",
+            "after:/pages/detail/index?id=native",
+            "detail-load-after-sync:/pages/detail/index?id=native:detail-12",
+            "detail-show:/pages/detail/index?id=native:detail-12",
+            "detail-ready:/pages/detail/index?id=native:detail-12",
+            "detail-unload:/pages/detail/index?id=native:detail-12",
+            "home-load:/pages/detail/index?id=native:home-13",
+            "home-show:/pages/detail/index?id=native:home-13",
+            "after:/pages/home/index",
+            "home-ready:/pages/home/index:home-13",
+            "target-load:/pages/home/index:target-14",
+            "target-show:/pages/home/index:target-14",
+            "after:/sub/target?from=navigator",
+            "target-ready:/sub/target?from=navigator:target-14",
+            "target-unload:/sub/target?from=navigator:target-14",
+            "home-show:/sub/target?from=navigator:home-13",
+            "after:/pages/home/index",
+            "home-load:/pages/home/index:home-15",
+            "home-show:/pages/home/index:home-15",
+            "after:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26",
+            "home-ready:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26:home-15"
+          ],
+          "result": "success",
+          "error": "",
+          "onLoadRoute": "/pages/home/index",
+          "afterSyncRoute": "/pages/detail/index?id=native",
+          "startupQuery": "{\"from\":\"direct\",\"text\":\"%E4%B8%AD%E6%96%87%25%26\"}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"mode\":\"default\",\"apiCategory\":\"default\"}",
+          "counts": {
+            "before": 7,
+            "enter": 1,
+            "resolve": 5,
+            "after": 17
+          }
+        },
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "options": {
+              "from": "direct",
+              "text": "%E4%B8%AD%E6%96%87%25%26"
+            },
+            "pageId": 17
+          }
+        ]
+      }
+    }
+  ],
+  "consoleMessages": [],
+  "exceptions": [],
+  "screenshots": [
+    "mp-weixin/artifacts/mp-weixin-home.png",
+    "mp-weixin/artifacts/mp-weixin-native-tab-control.png",
+    "mp-weixin/artifacts/mp-weixin-tab.png",
+    "mp-weixin/artifacts/mp-weixin-detail.png",
+    "mp-weixin/artifacts/mp-weixin-detail-repeat.png",
+    "mp-weixin/artifacts/mp-weixin-replace.png",
+    "mp-weixin/artifacts/mp-weixin-cancel.png",
+    "mp-weixin/artifacts/mp-weixin-guard-redirect.png",
+    "mp-weixin/artifacts/mp-weixin-navigator.png",
+    "mp-weixin/artifacts/mp-weixin-direct-query.png"
+  ]
+}

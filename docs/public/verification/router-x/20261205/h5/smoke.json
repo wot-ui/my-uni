@@ -1,0 +1,968 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "results": [
+    {
+      "name": "first load sync",
+      "status": "passed",
+      "detail": {
+        "current": "/pages/home/index",
+        "result": "",
+        "error": "",
+        "loadRoute": "",
+        "syncRoute": "",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "1/0/1/1",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1",
+        "url": "http://127.0.0.1:4173/#/"
+      }
+    },
+    {
+      "name": "async guard push with encoded params and syncRoute",
+      "status": "passed",
+      "detail": {
+        "current": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "result": "success",
+        "error": "",
+        "loadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "syncRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "2/1/2/2",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2",
+        "url": "http://127.0.0.1:4173/#/pages/detail/index?id=1&text=%25E4%25B8%25AD%25E6%2596%2587%2525%2526&wait=1"
+      }
+    },
+    {
+      "name": "replace from detail to subpackage",
+      "status": "passed",
+      "detail": {
+        "current": "/sub/target?from=replace",
+        "result": "success",
+        "error": "",
+        "loadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "syncRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "3/1/3/3",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3",
+        "url": "http://127.0.0.1:4173/#/sub/target?from=replace"
+      }
+    },
+    {
+      "name": "back to home",
+      "status": "passed",
+      "detail": {
+        "current": "/pages/home/index",
+        "result": "success",
+        "error": "",
+        "loadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "syncRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "4/1/4/4",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1",
+        "url": "http://127.0.0.1:4173/#/"
+      }
+    },
+    {
+      "name": "cancel async navigation",
+      "status": "passed",
+      "detail": {
+        "current": "/pages/home/index",
+        "result": "NavigationCancelled",
+        "error": "Error: NavigationCancelled\n    at i (http://127.0.0.1:4173/assets/index-DNrTQ4hz.js:26:117224)",
+        "loadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "syncRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "5/1/4/4",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?cancel=1:/pages/home/index",
+        "url": "http://127.0.0.1:4173/#/"
+      }
+    },
+    {
+      "name": "guard redirect to subpackage",
+      "status": "passed",
+      "detail": {
+        "current": "/sub/target?from=guard",
+        "result": "success",
+        "error": "",
+        "loadRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "syncRoute": "/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "7/1/5/5",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?cancel=1:/pages/home/index\nbefore:/pages/detail/index?redirect=1:/pages/home/index\nbefore:/sub/target?from=guard:/pages/home/index\nbefore-resolve:/sub/target?from=guard:/pages/home/index\nafter:/sub/target?from=guard\ntarget-load:/sub/target?from=guard:target-4\ntarget-show:/sub/target?from=guard:target-4\ntarget-ready:/sub/target?from=guard:target-4",
+        "url": "http://127.0.0.1:4173/#/sub/target?from=guard"
+      }
+    },
+    {
+      "name": "direct uni navigation",
+      "status": "passed",
+      "detail": {
+        "current": "/pages/detail/index?id=native",
+        "result": "success",
+        "error": "",
+        "loadRoute": "/pages/detail/index?id=native",
+        "syncRoute": "/pages/detail/index?id=native",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "9/2/7/7",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?cancel=1:/pages/home/index\nbefore:/pages/detail/index?redirect=1:/pages/home/index\nbefore:/sub/target?from=guard:/pages/home/index\nbefore-resolve:/sub/target?from=guard:/pages/home/index\nafter:/sub/target?from=guard\ntarget-load:/sub/target?from=guard:target-4\ntarget-show:/sub/target?from=guard:target-4\ntarget-ready:/sub/target?from=guard:target-4\nbefore:/pages/home/index:/sub/target?from=guard\nbefore-resolve:/pages/home/index:/sub/target?from=guard\ntarget-unload:/sub/target?from=guard:target-4\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?id=native:/pages/home/index\nbefore-enter:/pages/detail/index?id=native:/pages/home/index\nbefore-resolve:/pages/detail/index?id=native:/pages/home/index\nafter:/pages/detail/index?id=native\ndetail-load-before-sync:/pages/detail/index?id=native:detail-5\ndetail-load-after-sync:/pages/detail/index?id=native:detail-5\ndetail-show:/pages/detail/index?id=native:detail-5\ndetail-ready:/pages/detail/index?id=native:detail-5",
+        "url": "http://127.0.0.1:4173/#/pages/detail/index?id=native"
+      }
+    },
+    {
+      "name": "pushTab and native tabBar",
+      "status": "passed",
+      "detail": {
+        "pushedTab": {
+          "current": "/pages/tab/index",
+          "result": "success",
+          "error": "",
+          "loadRoute": "/pages/detail/index?id=native",
+          "syncRoute": "/pages/detail/index?id=native",
+          "startup": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+          "counts": "11/2/9/9",
+          "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?cancel=1:/pages/home/index\nbefore:/pages/detail/index?redirect=1:/pages/home/index\nbefore:/sub/target?from=guard:/pages/home/index\nbefore-resolve:/sub/target?from=guard:/pages/home/index\nafter:/sub/target?from=guard\ntarget-load:/sub/target?from=guard:target-4\ntarget-show:/sub/target?from=guard:target-4\ntarget-ready:/sub/target?from=guard:target-4\nbefore:/pages/home/index:/sub/target?from=guard\nbefore-resolve:/pages/home/index:/sub/target?from=guard\ntarget-unload:/sub/target?from=guard:target-4\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?id=native:/pages/home/index\nbefore-enter:/pages/detail/index?id=native:/pages/home/index\nbefore-resolve:/pages/detail/index?id=native:/pages/home/index\nafter:/pages/detail/index?id=native\ndetail-load-before-sync:/pages/detail/index?id=native:detail-5\ndetail-load-after-sync:/pages/detail/index?id=native:detail-5\ndetail-show:/pages/detail/index?id=native:detail-5\ndetail-ready:/pages/detail/index?id=native:detail-5\nbefore:/pages/home/index:/pages/detail/index?id=native\nbefore-resolve:/pages/home/index:/pages/detail/index?id=native\ndetail-unload:/pages/detail/index?id=native:detail-5\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/tab/index:/pages/home/index\nbefore-resolve:/pages/tab/index:/pages/home/index\nafter:/pages/tab/index\ntab-load:/pages/tab/index:tab-6\ntab-show:/pages/tab/index:tab-6\ntab-ready:/pages/tab/index:tab-6",
+          "url": "http://127.0.0.1:4173/#/pages/tab/index"
+        },
+        "nativeTabBar": {
+          "current": "/pages/home/index",
+          "result": "success",
+          "error": "",
+          "loadRoute": "/pages/detail/index?id=native",
+          "syncRoute": "/pages/detail/index?id=native",
+          "startup": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+          "counts": "12/2/10/10",
+          "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?cancel=1:/pages/home/index\nbefore:/pages/detail/index?redirect=1:/pages/home/index\nbefore:/sub/target?from=guard:/pages/home/index\nbefore-resolve:/sub/target?from=guard:/pages/home/index\nafter:/sub/target?from=guard\ntarget-load:/sub/target?from=guard:target-4\ntarget-show:/sub/target?from=guard:target-4\ntarget-ready:/sub/target?from=guard:target-4\nbefore:/pages/home/index:/sub/target?from=guard\nbefore-resolve:/pages/home/index:/sub/target?from=guard\ntarget-unload:/sub/target?from=guard:target-4\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?id=native:/pages/home/index\nbefore-enter:/pages/detail/index?id=native:/pages/home/index\nbefore-resolve:/pages/detail/index?id=native:/pages/home/index\nafter:/pages/detail/index?id=native\ndetail-load-before-sync:/pages/detail/index?id=native:detail-5\ndetail-load-after-sync:/pages/detail/index?id=native:detail-5\ndetail-show:/pages/detail/index?id=native:detail-5\ndetail-ready:/pages/detail/index?id=native:detail-5\nbefore:/pages/home/index:/pages/detail/index?id=native\nbefore-resolve:/pages/home/index:/pages/detail/index?id=native\ndetail-unload:/pages/detail/index?id=native:detail-5\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/tab/index:/pages/home/index\nbefore-resolve:/pages/tab/index:/pages/home/index\nafter:/pages/tab/index\ntab-load:/pages/tab/index:tab-6\ntab-show:/pages/tab/index:tab-6\ntab-ready:/pages/tab/index:tab-6\nbefore:/pages/home/index:/pages/tab/index\nbefore-resolve:/pages/home/index:/pages/tab/index\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1",
+          "url": "http://127.0.0.1:4173/#/"
+        }
+      }
+    },
+    {
+      "name": "navigator and browser back",
+      "status": "passed",
+      "detail": {
+        "target": {
+          "current": "/sub/target?from=navigator",
+          "result": "success",
+          "error": "",
+          "loadRoute": "/pages/detail/index?id=native",
+          "syncRoute": "/pages/detail/index?id=native",
+          "startup": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+          "counts": "13/2/11/11",
+          "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?cancel=1:/pages/home/index\nbefore:/pages/detail/index?redirect=1:/pages/home/index\nbefore:/sub/target?from=guard:/pages/home/index\nbefore-resolve:/sub/target?from=guard:/pages/home/index\nafter:/sub/target?from=guard\ntarget-load:/sub/target?from=guard:target-4\ntarget-show:/sub/target?from=guard:target-4\ntarget-ready:/sub/target?from=guard:target-4\nbefore:/pages/home/index:/sub/target?from=guard\nbefore-resolve:/pages/home/index:/sub/target?from=guard\ntarget-unload:/sub/target?from=guard:target-4\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?id=native:/pages/home/index\nbefore-enter:/pages/detail/index?id=native:/pages/home/index\nbefore-resolve:/pages/detail/index?id=native:/pages/home/index\nafter:/pages/detail/index?id=native\ndetail-load-before-sync:/pages/detail/index?id=native:detail-5\ndetail-load-after-sync:/pages/detail/index?id=native:detail-5\ndetail-show:/pages/detail/index?id=native:detail-5\ndetail-ready:/pages/detail/index?id=native:detail-5\nbefore:/pages/home/index:/pages/detail/index?id=native\nbefore-resolve:/pages/home/index:/pages/detail/index?id=native\ndetail-unload:/pages/detail/index?id=native:detail-5\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/tab/index:/pages/home/index\nbefore-resolve:/pages/tab/index:/pages/home/index\nafter:/pages/tab/index\ntab-load:/pages/tab/index:tab-6\ntab-show:/pages/tab/index:tab-6\ntab-ready:/pages/tab/index:tab-6\nbefore:/pages/home/index:/pages/tab/index\nbefore-resolve:/pages/home/index:/pages/tab/index\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/sub/target?from=navigator:/pages/home/index\nbefore-resolve:/sub/target?from=navigator:/pages/home/index\nafter:/sub/target?from=navigator\ntarget-load:/sub/target?from=navigator:target-7\ntarget-show:/sub/target?from=navigator:target-7\ntarget-ready:/sub/target?from=navigator:target-7",
+          "url": "http://127.0.0.1:4173/#/sub/target?from=navigator"
+        },
+        "back": {
+          "current": "/pages/home/index",
+          "result": "success",
+          "error": "",
+          "loadRoute": "/pages/detail/index?id=native",
+          "syncRoute": "/pages/detail/index?id=native",
+          "startup": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+          "counts": "14/2/12/12",
+          "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nafter:/sub/target?from=replace\ntarget-load:/sub/target?from=replace:target-3\ntarget-show:/sub/target?from=replace:target-3\ntarget-ready:/sub/target?from=replace:target-3\nbefore:/pages/home/index:/sub/target?from=replace\nbefore-resolve:/pages/home/index:/sub/target?from=replace\ntarget-unload:/sub/target?from=replace:target-3\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?cancel=1:/pages/home/index\nbefore:/pages/detail/index?redirect=1:/pages/home/index\nbefore:/sub/target?from=guard:/pages/home/index\nbefore-resolve:/sub/target?from=guard:/pages/home/index\nafter:/sub/target?from=guard\ntarget-load:/sub/target?from=guard:target-4\ntarget-show:/sub/target?from=guard:target-4\ntarget-ready:/sub/target?from=guard:target-4\nbefore:/pages/home/index:/sub/target?from=guard\nbefore-resolve:/pages/home/index:/sub/target?from=guard\ntarget-unload:/sub/target?from=guard:target-4\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/detail/index?id=native:/pages/home/index\nbefore-enter:/pages/detail/index?id=native:/pages/home/index\nbefore-resolve:/pages/detail/index?id=native:/pages/home/index\nafter:/pages/detail/index?id=native\ndetail-load-before-sync:/pages/detail/index?id=native:detail-5\ndetail-load-after-sync:/pages/detail/index?id=native:detail-5\ndetail-show:/pages/detail/index?id=native:detail-5\ndetail-ready:/pages/detail/index?id=native:detail-5\nbefore:/pages/home/index:/pages/detail/index?id=native\nbefore-resolve:/pages/home/index:/pages/detail/index?id=native\ndetail-unload:/pages/detail/index?id=native:detail-5\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/pages/tab/index:/pages/home/index\nbefore-resolve:/pages/tab/index:/pages/home/index\nafter:/pages/tab/index\ntab-load:/pages/tab/index:tab-6\ntab-show:/pages/tab/index:tab-6\ntab-ready:/pages/tab/index:tab-6\nbefore:/pages/home/index:/pages/tab/index\nbefore-resolve:/pages/home/index:/pages/tab/index\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1\nbefore:/sub/target?from=navigator:/pages/home/index\nbefore-resolve:/sub/target?from=navigator:/pages/home/index\nafter:/sub/target?from=navigator\ntarget-load:/sub/target?from=navigator:target-7\ntarget-show:/sub/target?from=navigator:target-7\ntarget-ready:/sub/target?from=navigator:target-7\nbefore:/pages/home/index:/sub/target?from=navigator\nbefore-resolve:/pages/home/index:/sub/target?from=navigator\ntarget-unload:/sub/target?from=navigator:target-7\nafter:/pages/home/index\nhome-show:/pages/home/index:home-1",
+          "url": "http://127.0.0.1:4173/#/"
+        }
+      }
+    },
+    {
+      "name": "same path with new params",
+      "status": "passed",
+      "detail": {
+        "current": "/pages/detail/index?id=2",
+        "result": "success",
+        "error": "",
+        "loadRoute": "/pages/detail/index?id=2",
+        "syncRoute": "/pages/detail/index?id=2",
+        "startup": "{}",
+        "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+        "counts": "3/1/3/3",
+        "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nbefore-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index\nafter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\ndetail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\ndetail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2\nbefore:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nbefore-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1\nafter:/pages/detail/index?id=2\ndetail-load-before-sync:/pages/detail/index?id=2:detail-3\ndetail-load-after-sync:/pages/detail/index?id=2:detail-3\ndetail-show:/pages/detail/index?id=2:detail-3\ndetail-ready:/pages/detail/index?id=2:detail-3",
+        "url": "http://127.0.0.1:4173/#/pages/detail/index?id=2"
+      }
+    },
+    {
+      "name": "query direct entry and reload",
+      "status": "passed",
+      "detail": {
+        "reloaded": {
+          "current": "/pages/home/index",
+          "result": "",
+          "error": "",
+          "loadRoute": "",
+          "syncRoute": "",
+          "startup": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+          "counts": "1/0/1/1",
+          "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1",
+          "url": "http://127.0.0.1:4173/#/"
+        },
+        "direct": {
+          "current": "/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26",
+          "result": "",
+          "error": "",
+          "loadRoute": "",
+          "syncRoute": "",
+          "startup": "{}",
+          "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}",
+          "counts": "2/0/2/2",
+          "trace": "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}\nbefore:/pages/home/index:/\nbefore-resolve:/pages/home/index:/\nafter:/pages/home/index\nhome-load:/pages/home/index:home-1\nhome-show:/pages/home/index:home-1\nhome-ready:/pages/home/index:home-1\nbefore:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26:/pages/home/index\nbefore-resolve:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26:/pages/home/index\nafter:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26",
+          "url": "http://127.0.0.1:4173/#/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26"
+        }
+      }
+    }
+  ],
+  "consoleMessages": [
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-load:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-ready:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/sub/target?from=replace:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-unload:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/sub/target?from=replace"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-load:/sub/target?from=replace:target-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-show:/sub/target?from=replace:target-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-ready:/sub/target?from=replace:target-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/sub/target?from=replace"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/sub/target?from=replace"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-unload:/sub/target?from=replace:target-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/detail/index?cancel=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/detail/index?redirect=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/sub/target?from=guard:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/sub/target?from=guard:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/sub/target?from=guard"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-load:/sub/target?from=guard:target-4"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-show:/sub/target?from=guard:target-4"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-ready:/sub/target?from=guard:target-4"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/sub/target?from=guard"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/sub/target?from=guard"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-unload:/sub/target?from=guard:target-4"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/detail/index?id=native:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-enter:/pages/detail/index?id=native:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/detail/index?id=native:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/detail/index?id=native"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-before-sync:/pages/detail/index?id=native:detail-5"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-after-sync:/pages/detail/index?id=native:detail-5"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-show:/pages/detail/index?id=native:detail-5"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-ready:/pages/detail/index?id=native:detail-5"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/pages/detail/index?id=native"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/pages/detail/index?id=native"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-unload:/pages/detail/index?id=native:detail-5"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/tab/index:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/tab/index:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/tab/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "tab-load:/pages/tab/index:tab-6"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "tab-show:/pages/tab/index:tab-6"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "tab-ready:/pages/tab/index:tab-6"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/pages/tab/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/pages/tab/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/sub/target?from=navigator:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/sub/target?from=navigator:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/sub/target?from=navigator"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-load:/sub/target?from=navigator:target-7"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-show:/sub/target?from=navigator:target-7"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-ready:/sub/target?from=navigator:target-7"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/sub/target?from=navigator"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/sub/target?from=navigator"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "target-unload:/sub/target?from=navigator:target-7"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-load:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-ready:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-enter:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-before-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-after-sync:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-show:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-ready:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1:detail-2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/detail/index?id=2:/pages/detail/index?id=1&text=%E4%B8%AD%E6%96%87%25%26&wait=1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/detail/index?id=2"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-before-sync:/pages/detail/index?id=2:detail-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-load-after-sync:/pages/detail/index?id=2:detail-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-show:/pages/detail/index?id=2:detail-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "detail-ready:/pages/detail/index?id=2:detail-3"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{\"appId\":\"\",\"extraData\":{}}}"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index:/"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index:/"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-load:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-show:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "home-ready:/pages/home/index:home-1"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "before-resolve:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26:/pages/home/index"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "[router-x]",
+        "after:/pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26"
+      ]
+    }
+  ],
+  "exceptions": []
+}
