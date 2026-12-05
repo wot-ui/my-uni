@@ -6,8 +6,14 @@
 </template>
 
 <script setup lang="ts">
+import { onLoad, onReady, onShow, onUnload } from '@dcloudio/uni-app'
 import RouteStatus from '../components/route-status.vue'
-import { router } from '../router'
+import { nextPageId, record, router } from '../router'
 
+const pageId = nextPageId('target')
+onLoad(() => record('target-load', pageId))
+onShow(() => record('target-show', pageId))
+onReady(() => record('target-ready', pageId))
+onUnload(() => record('target-unload', pageId))
 const back = () => router.back()
 </script>

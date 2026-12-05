@@ -9,21 +9,24 @@
 </template>
 
 <script setup lang="ts">
-import { onLoad, onShow, onUnload } from '@dcloudio/uni-app'
+import { onLoad, onReady, onShow, onUnload } from '@dcloudio/uni-app'
 import RouteStatus from '../../components/route-status.vue'
-import { navigate, record, router, state } from '../../router'
+import { navigate, nextPageId, record, router, state } from '../../router'
 
+const pageId = nextPageId('detail')
 onLoad((query) => {
   state.onLoadRoute = router.currentRoute.value.fullPath
-  record('detail-load-before-sync')
+  record('detail-load-before-sync', pageId)
   router.syncRoute(query)
   state.afterSyncRoute = router.currentRoute.value.fullPath
-  record('detail-load-after-sync')
+  record('detail-load-after-sync', pageId)
 })
-onShow(() => record('detail-show'))
-onUnload(() => record('detail-unload'))
+onShow(() => record('detail-show', pageId))
+onReady(() => record('detail-ready', pageId))
+onUnload(() => record('detail-unload', pageId))
 const repeat = () => navigate(() => router.push('/pages/detail/index?id=2'))
 const replace = () => navigate(() => router.replace('/sub/target?from=replace'))
 const back = () => router.back()
 const relaunch = () => navigate(() => router.replaceAll('/pages/home/index'))
+Object.assign((globalThis as any).__routerXProbe.actions, { repeat, replace, back, relaunch })
 </script>

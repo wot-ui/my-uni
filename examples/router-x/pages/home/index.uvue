@@ -11,15 +11,21 @@
 </template>
 
 <script setup lang="ts">
-import { onLoad, onShow } from '@dcloudio/uni-app'
+import { onLoad, onReady, onShow } from '@dcloudio/uni-app'
 import RouteStatus from '../../components/route-status.vue'
-import { navigate, record, router } from '../../router'
+import { navigate, nextPageId, record, router, state } from '../../router'
 
-onLoad(() => record('home-load'))
-onShow(() => record('home-show'))
+const pageId = nextPageId('home')
+onLoad((query) => {
+  state.startupQuery = JSON.stringify(query ?? {})
+  record('home-load', pageId)
+})
+onShow(() => record('home-show', pageId))
+onReady(() => record('home-ready', pageId))
 const push = () => navigate(() => router.push({ name: 'detail', params: { id: '1', text: '中文%&', wait: '1' } }))
 const cancel = () => navigate(() => router.push({ path: '/pages/detail/index', query: { cancel: '1' } }))
 const redirect = () => navigate(() => router.push({ path: '/pages/detail/index', query: { redirect: '1' } }))
 const native = () => uni.navigateTo({ url: '/pages/detail/index?id=native' })
 const tab = () => navigate(() => router.pushTab({ name: 'tab' }))
+Object.assign((globalThis as any).__routerXProbe.actions, { push, cancel, redirect, native, tab })
 </script>

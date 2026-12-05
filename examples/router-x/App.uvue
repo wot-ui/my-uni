@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { onLaunch } from '@dcloudio/uni-app'
-import { record } from './router'
+import { record, state } from './router'
 
-onLaunch(() => record('launch'))
+onLaunch((options) => {
+  state.launch = JSON.stringify(options ?? {})
+  record('launch', state.launch)
+})
 </script>
 
 <style>
