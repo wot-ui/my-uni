@@ -1,6 +1,6 @@
 # Router x 蒸汽模式全端兼容测试计划
 
-> 状态：已按本计划完成 2026-12-05 复测；五端模拟器/开发者工具全部通过，真机与发行签名仍为明确阻塞
+> 状态：2026-12-05 完成模拟器/开发者工具复测；结果范围见第 1.1 节，R01–R13 逐端覆盖未全部补齐，真机与发行签名仍为明确阻塞
 > 基线：`86c1e26`（2026-11-20）
 > 目标入口：`@wot-ui/router/x`
 > 目标模式：Android、iOS、HarmonyOS 的 App Vapor；H5、微信小程序作为同一入口的 VDOM 兼容端
@@ -12,18 +12,20 @@
 
 ### 1.1 2026-12-05 执行结果
 
-本轮在基线 `86c1e26` 的未提交工作区执行，使用本地 pack 的 `wot-ui-router-1.2.0.tgz`（SHA-256 `96896081394760b1b5966ed9a541adc68bd45c6415ea5c693f4810ffb2df8392`），证据目录为 `examples/router-x/unpackage/verification/20261205/`，汇总见 `source-and-artifacts.json`。
+本轮在基线 `86c1e26` 的未提交工作区执行，使用本地 pack 的 `wot-ui-router-1.2.0.tgz`（SHA-256 `96896081394760b1b5966ed9a541adc68bd45c6415ea5c693f4810ffb2df8392`）。原始大体积日志、截图和产物保留在本地 `examples/router-x/unpackage/verification/20261205/`；仓库内可访问的证据快照见 [`docs/public/verification/router-x/20261205/`](../public/verification/router-x/20261205/README.md)，其中包含场景 JSON、XCUITest 摘要、OCR 日志和构建哈希。
 
 | 层/平台 | 结果 | 证据边界 |
 | --- | --- | --- |
 | C 契约 | 7 个测试文件、204 个测试全部通过；类型 15 个 fixture、24 项检查通过；pack 消费检查通过 | happy-dom/mock，不代表原生栈 |
-| H5 | 11/11 场景通过，未捕获异常 0 | Chrome CDP，VDOM |
-| 微信小程序 | 11/11 场景通过 | 开发者工具 `1.06.2504030`、基础库 `3.18.1`、`touristappid`；非真机 |
-| Android | R01–R10 核心场景通过；无应用 crash | Vapor + TS + bytecode，Pixel_3a_API_34 模拟器，标准基座 `5.36.101476` |
-| iOS | XCUITest 10/10 通过（Vision OCR 断言页面路由） | Vapor + TS + bytecode，iPhone 15 Pro / iOS 17.2 模拟器 |
-| HarmonyOS | 10 个场景通过（含 R03/R04/R05/R06/R07/R08/R09/R10） | Vapor + TS + bytecode，OpenHarmony 6.0.0.47 / API 20 模拟器；本地调试签名 HAP |
+| H5 | 11/11 场景通过，未捕获异常 0；覆盖 R01–R10（含浏览器 History）及 R13 的 query 直达/刷新 | Chrome CDP，VDOM |
+| 微信小程序 | 11/11 场景通过；覆盖 R01–R07、R09 和 R13 启动 query | 开发者工具 `1.06.2504030`、基础库 `3.18.1`、`touristappid`；非真机 |
+| Android | R01–R11、R13 有运行记录；无应用 crash；R12 未单独执行 | Vapor + TS + bytecode，Pixel_3a_API_34 模拟器，标准基座 `5.36.101476` |
+| iOS | XCUITest 10/10 通过，覆盖 R01–R10（Vision OCR 断言页面路由）；侧滑取消未单独拆分 | Vapor + TS + bytecode，iPhone 15 Pro / iOS 17.2 模拟器 |
+| HarmonyOS | 10 个场景通过，覆盖 R01–R10（含 R09 原生 tabBar）；R11–R13 未单独记录 | Vapor + TS + bytecode，OpenHarmony 6.0.0.47 / API 20 模拟器；本地调试签名 HAP |
 
 结论：上述范围内可认为“模拟器/开发者工具验收通过”。**不能**据此声明真机或发行签名支持；未签名的 API/IPA 与 AGC 发布证书也未验证。
+
+逐端覆盖并不等同于 R01–R13 全量通过：R11 只在 Android 有独立记录，R12 只有单元测试覆盖，R13 只在 Android/H5/微信有独立直达证据。第 4.2 节和第 6.1 节是完整验收要求；本轮结果应表述为“已完成范围内的模拟器/开发者工具复测”，不能写成“五端全场景完成”。
 
 本轮保留的限制：
 

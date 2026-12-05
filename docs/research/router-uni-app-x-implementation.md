@@ -2,7 +2,7 @@
 
 2026-11-08 开始实现实验性 `@wot-ui/router/x`；2026-11-11 完成 H5、微信开发者工具以及 Android/iOS 模拟器原生运行验证；2026-11-13 完成五端复测并补齐 HarmonyOS 模拟器的 HAP 构建、本地调试签名、安装与运行验证。2026-11-15 在 5.36 SDK 上完成五端编译与运行验收。页面接入随后收敛为只读的 `viteRouterInfo()`：它只读取 `pages.json`，不再扫描页面或改写 `pages.json`。默认入口保留旧 uni-app 生命周期适配，新增入口共享导航核心并使用 uni-app x 公开路由事件。
 
-当前结论（2026-12-05 复测）：同包子入口方案已通过类型、制品消费和五端运行验证：H5 11/11、微信开发者工具 11/11、Android 核心 10 个场景、iOS XCUITest 10/10（Vision OCR 断言真实路由）、HarmonyOS 模拟器 10 个场景。App 三端均为 Vapor + TS + bytecode；H5/微信仍为 VDOM。App Vapor 明确不支持 `$Route`/`$Router`，模板和脚本均需使用 `useRoute()`/`useRouter()`。它还不是生产支持声明：未做真机、低版本基础库和发行签名链路验收。
+当前结论（2026-12-05 复测）：同包子入口方案已通过类型、制品消费和五端运行验证：H5 11/11、微信开发者工具 11/11、Android R01–R11/R13 有运行记录、iOS XCUITest 10/10（Vision OCR 断言真实路由）、HarmonyOS 模拟器 R01–R10。App 三端均为 Vapor + TS + bytecode；H5/微信仍为 VDOM。App Vapor 明确不支持 `$Route`/`$Router`，模板和脚本均需使用 `useRoute()`/`useRouter()`。它还不是生产支持声明：未做真机、低版本基础库、R12 设备运行和发行签名链路验收。仓库内可访问证据见 `docs/public/verification/router-x/20261205/`。
 
 后续复测按 [Router x 蒸汽模式全端兼容测试计划](./router-uni-app-x-full-platform-test-plan.md) 执行：它把构建、契约、运行和发行验收分开，固定 R01–R13 场景、Vapor/VDOM 判定方式、证据目录和退出标准。
 
@@ -211,7 +211,7 @@ H5 与 Web 已观察的场景：
 
 因此不能直接依赖旧的 `@uni-helper/vite-plugin-uni-pages`。最终方案不再复制 pages 插件，而是在 router 内实现只读的 `viteRouterInfo()`：以 `pages.json` 为唯一来源，提供虚拟模块和类型声明。它不依赖 `typescript` 或 `esbuild`，也不与 HBuilderX 争抢 `pages.json`，因此 uni-app 与 uni-app x 可以共用同一套实现。
 
-2026-11-15 使用 5.36 SDK 在独立 fixture 中完成了 H5、Android、iOS、HarmonyOS、微信五个目标的编译与运行验收；H5 自动化 9/9、Android 13/13 检查、iOS XCUITest 3/3、HarmonyOS 核心场景 10/10 加补充场景 1/1、微信 9/9 均通过。完整日志、截图和构建产物保存在本机 `/private/tmp/full-platform-20261115/` 及示例的 `unpackage/verification/`，该目录按项目约定被 `.gitignore` 排除，不作为仓库内证据依赖。该轮导航 fixture 使用 `viteRouterInfo()` 消费 `virtual:uni-pages`；导航运行时未变。
+2026-11-15 使用 5.36 SDK 在独立 fixture 中完成了 H5、Android、iOS、HarmonyOS、微信五个目标的编译与运行验收；H5 自动化 9/9、Android 13/13 检查、iOS XCUITest 3/3、HarmonyOS 核心场景 10/10 加补充场景 1/1、微信 9/9 均通过。完整日志、截图和构建产物仅保存在本机；示例内的 `unpackage/verification/` 按项目约定被 `.gitignore` 排除，不作为仓库内可访问证据。该轮导航 fixture 使用 `viteRouterInfo()` 消费 `virtual:uni-pages`；导航运行时未变。
 
 ## 独立编译复现方式
 

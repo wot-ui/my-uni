@@ -18,7 +18,7 @@ node scripts/prepare-router-x.mjs
 
 全端复测的场景矩阵、目标模式判定和证据要求见 [全端兼容测试计划](../../docs/research/router-uni-app-x-full-platform-test-plan.md)。
 
-2026-12-05 结果：C 层 204 个测试、类型/制品检查通过；H5 11/11、微信开发者工具 11/11、Android 核心 10 场景、iOS XCUITest 10/10、HarmonyOS 模拟器 10 个场景通过。真机、低版本基础库和 APK/IPA/HAP 发行签名仍未验证；证据见 `unpackage/verification/20261205/source-and-artifacts.json`。
+2026-12-05 结果：C 层 204 个测试、类型/制品检查通过；H5 11/11、微信开发者工具 11/11、Android R01–R11/R13 有运行记录、iOS XCUITest 10/10、HarmonyOS 模拟器 R01–R10 通过。真机、低版本基础库、R12 设备运行和 APK/IPA/HAP 发行签名仍未验证；可访问证据见 [`docs/public/verification/router-x/20261205/`](../../docs/public/verification/router-x/20261205/README.md)，原始产物在本示例的 `unpackage/verification/20261205/`。
 
 ## 页面配置
 
