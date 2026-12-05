@@ -2,7 +2,9 @@
 
 2026-11-08 开始实现实验性 `@wot-ui/router/x`；2026-11-11 完成 H5、微信开发者工具以及 Android/iOS 模拟器原生运行验证；2026-11-13 完成五端复测并补齐 HarmonyOS 模拟器的 HAP 构建、本地调试签名、安装与运行验证。2026-11-15 在 5.36 SDK 上完成五端编译与运行验收。页面接入随后收敛为只读的 `viteRouterInfo()`：它只读取 `pages.json`，不再扫描页面或改写 `pages.json`。默认入口保留旧 uni-app 生命周期适配，新增入口共享导航核心并使用 uni-app x 公开路由事件。
 
-当前结论：同包子入口方案已通过类型、制品消费、五端（Android、iOS、HarmonyOS、H5、微信）运行验证、H5 自动化 9 个场景、微信开发者工具 9 个场景，以及 Android/iOS/HarmonyOS 的 Vapor + TS + bytecode 模拟器验收。App Vapor 明确不支持 `$Route`/`$Router`，模板和脚本均需使用 `useRoute()`/`useRouter()`。它还不是生产支持声明：未做真机、低版本基础库和签名发布链路验收。
+当前结论（2026-12-05 复测）：同包子入口方案已通过类型、制品消费和五端运行验证：H5 11/11、微信开发者工具 11/11、Android 核心 10 个场景、iOS XCUITest 10/10（Vision OCR 断言真实路由）、HarmonyOS 模拟器 10 个场景。App 三端均为 Vapor + TS + bytecode；H5/微信仍为 VDOM。App Vapor 明确不支持 `$Route`/`$Router`，模板和脚本均需使用 `useRoute()`/`useRouter()`。它还不是生产支持声明：未做真机、低版本基础库和发行签名链路验收。
+
+后续复测按 [Router x 蒸汽模式全端兼容测试计划](./router-uni-app-x-full-platform-test-plan.md) 执行：它把构建、契约、运行和发行验收分开，固定 R01–R13 场景、Vapor/VDOM 判定方式、证据目录和退出标准。
 
 ## 实现内容
 
@@ -137,11 +139,11 @@ H5 最终重建还修复了一个 query 编码边界：uni H5 的 `navigateTo` �
 | lint | 变更的库源码、类型 fixture、检查脚本通过 | 未升级 lint/编译依赖 |
 | 根项目构建 | `pnpm build:h5` 和 `pnpm build:mp-weixin` 通过 | 传统 uni-app 构建 |
 | 根项目类型检查 | `pnpm type-check` 仍报既有错误：Router 与 Vue Plugin 类型不匹配、ButtonOpenType/getRealtimePhoneNumber、echarts 的 NodeJS 命名空间 | 与本分支修改无关，需后续单独处理 |
-| x Web | 2026-11-15 重新构建；Chrome CDP 自动化 9/9 通过，未捕获异常 0 | VDOM；不是 App Vapor |
-| x 微信 | 2026-11-15 重新构建；开发者工具 9/9 通过，未捕获 JS 异常 0 | 游客模式开发者工具，不是真机，不等同基础库下限承诺 |
-| x Android | Vapor + TS + bytecode 编译通过；模拟器验收 13/13 检查通过；无 crash | Pixel_3a_API_34 arm64 模拟器 + 标准基座；未签名 APK/真机 |
-| x iOS | Vapor + TS + bytecode 编译通过；XCUITest 3/3 通过；无 crash | iPhone 15 Pro 模拟器；未签名 IPA/真机 |
-| x HarmonyOS | Vapor + TS + bytecode 编译通过；核心场景 10/10，补充场景 1/1；无 FATAL | OpenHarmony 模拟器；未用 AGC 发布证书、未上架、未真机 |
+| x Web | 2026-12-05 构建；Chrome CDP 自动化 11/11 通过，未捕获异常 0 | VDOM；不是 App Vapor |
+| x 微信 | 2026-12-05 构建；开发者工具 11/11 通过；一次 `reLaunch` 瞬时失败重试通过 | 开发者工具 `1.06.2504030`、基础库 `3.18.1`、游客模式；非真机 |
+| x Android | Vapor + TS + bytecode 编译通过；R01–R10 核心场景通过；无应用 crash | Pixel_3a_API_34 arm64 模拟器 + 标准基座 `5.36.101476`；高频注入触发过模拟器 System UI ANR，已用 CDP 与低负载截图复核；未签名 APK/真机 |
+| x iOS | Vapor + TS + bytecode 编译通过；XCUITest 10/10 通过；无 crash | iPhone 15 Pro / iOS 17.2 模拟器；Vision OCR 断言；旧 3/3 容器点击用例已作废；未签名 IPA/真机 |
+| x HarmonyOS | Vapor + TS + bytecode 编译通过；模拟器 10 个场景通过；HAP 本地调试签名 `verify-app` 通过、无 FATAL | OpenHarmony 6.0.0.47 / API 20 模拟器；未用 AGC 发布证书、未上架、未真机 |
 | 远端 CI | 已补充 pack 检查步骤 | 推送后由 PR CI 执行，Windows 脚本仍由远端 CI 确认 |
 
 H5 与 Web 已观察的场景：
@@ -156,7 +158,7 @@ H5 与 Web 已观察的场景：
 8. router.pushTab 与点击原生 tabBar，切换正确。
 9. 浏览器 history back、详情页刷新/直达后，路由与 query 正确。
 
-以上是 H5、微信开发者工具与 Android/iOS/HarmonyOS 模拟器的观察记录，不把表中 X01–X12 全部标为通过。iOS 侧滑完成/取消、Android 系统返回的完整顺序、原生动画、HMR、错误回调的全平台顺序、dialogPage、低版本能力、微信真机、HarmonyOS 真机与 AGC 发布签名仍需验证。
+以上是 H5、微信开发者工具与 Android/iOS/HarmonyOS 模拟器的观察记录，不把表中 X01–X12 全部标为通过。原生动画、HMR、错误回调的全平台顺序、dialogPage、低版本能力、微信/Android/iOS/HarmonyOS 真机与发行签名仍需验证。iOS R10 的侧滑完成已由收紧后的 `Router x 探索` 标题断言覆盖；侧滑取消未单独拆分。
 
 ## 工具链与源码对应
 

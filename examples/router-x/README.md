@@ -12,9 +12,13 @@ node scripts/prepare-router-x.mjs
 
 脚本构建并 pack 本地库，将 tarball 解包到本示例的 node_modules，仅替换 `@wot-ui/router`；不会链接库源码，也不会升级旧工程依赖。包哈希和路径记在 `unpackage/package-source.json`。路由信息插件 `@wot-ui/router/vite` 和生成器 `@wot-ui/router/typed-routes` 仅用于 Node 构建阶段。
 
-用支持 App Vapor + TypeScript 的 HBuilder 工具链单独打开本目录。Web/微信目前按 SDK 的 VDOM 目标编译；App 选择 Vapor，验证日志中的脚本语言与 bytecode 目标。2026-11-15 的验收使用 `5.36.2026111207-alpha`，不是跨版本最低支持承诺。微信还需要支持路由事件的基础库（官方说明 ≥3.5.5）。不要用根目录旧 uni-app CLI 代替 x 编译。
+用支持 App Vapor + TypeScript 的 HBuilder 工具链单独打开本目录。Web/微信目前按 SDK 的 VDOM 目标编译；App 选择 Vapor，验证日志中的脚本语言与 bytecode 目标。2026-12-05 的复测使用 `5.36.2026111207-alpha`，不是跨版本最低支持承诺。微信还需要支持路由事件的基础库（官方说明 ≥3.5.5；本轮实际使用 3.18.1）。不要用根目录旧 uni-app CLI 代替 x 编译。
 
 本目录是独立消费与行为探针，不是完整产品 Demo。正式支持状态和分平台证据见 [实现记录](../../docs/research/router-uni-app-x-implementation.md)。运行原生目标前检查宿主和设备是否被其他测试占用。
+
+全端复测的场景矩阵、目标模式判定和证据要求见 [全端兼容测试计划](../../docs/research/router-uni-app-x-full-platform-test-plan.md)。
+
+2026-12-05 结果：C 层 204 个测试、类型/制品检查通过；H5 11/11、微信开发者工具 11/11、Android 核心 10 场景、iOS XCUITest 10/10、HarmonyOS 模拟器 10 个场景通过。真机、低版本基础库和 APK/IPA/HAP 发行签名仍未验证；证据见 `unpackage/verification/20261205/source-and-artifacts.json`。
 
 ## 页面配置
 
