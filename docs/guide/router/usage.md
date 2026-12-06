@@ -64,19 +64,19 @@ router?.push('/user')
 | params | `RouteParams` | 路由参数（与 name 搭配使用） |
 | query | `LocationQuery` | 查询参数（与 path 搭配使用） |
 | hash | `string` | URL hash 值 |
-| replace | `boolean` | 是否使用 replace 方式跳转 |
+| replace | `boolean` | `push` 时是否改用 replace 方式跳转；显式 `navType` 或其他导航方法优先 |
 | navType | `NavType` | 跳转类型：`'push'` \| `'replace'` \| `'replaceAll'` \| `'pushTab'` \| `'back'` |
-| animationType | `AnimationType` / `AnimationBackType` | 普通跳转使用显示动画，`navType: 'back'` 时使用关闭动画；仅 App 支持窗口动画 |
+| animationType | `AnimationOpenType` / `AnimationBackType` | 普通跳转使用显示动画，`navType: 'back'` 时使用关闭动画；仅 App 支持窗口动画 |
 | animationDuration | `number` | 窗口动画持续时间，单位为 ms |
 | delta | `number` | `navType: 'back'` 时返回的页面数 |
 
 ### 动画类型迁移
 
-`AnimationType` 使用显示动画：`slide-in-right`、`slide-in-left`、`slide-in-top`、`slide-in-bottom`、`fade-in`、`zoom-out`、`zoom-fade-out`、`pop-in`、`none`、`auto`。`pages.json` 的窗口配置也使用这些值。
+`AnimationOpenType` 使用显示动画：`slide-in-right`、`slide-in-left`、`slide-in-top`、`slide-in-bottom`、`fade-in`、`zoom-out`、`zoom-fade-out`、`pop-in`、`none`、`auto`。`pages.json` 的窗口配置也使用这些值。
 
 `router.back()` 和 `navType: 'back'` 使用 `AnimationBackType`：`slide-out-right`、`slide-out-left`、`slide-out-top`、`slide-out-bottom`、`fade-out`、`zoom-in`、`zoom-fade-in`、`pop-out`、`none`、`auto`。动画名称对应关系见 [uni-app 窗口动画](https://uniapp.dcloud.net.cn/api/router.html#animation)。
 
-此前使用关闭动画作为打开动画的代码需要更换为对应的显示动画；返回操作的动画值保持不变。显式以 `AnimationType` 标注返回动画的代码需改用 `AnimationBackType`，普通 `string` 类型的动画变量需收窄为对应联合类型。
+此前使用关闭动画作为打开动画的代码需要更换为对应的显示动画；返回操作的动画值保持不变。`AnimationType` 继续作为 `AnimationOpenType` 的兼容别名，旧版打开动画调用无需修改，但已不推荐用于新代码；返回动画请使用 `AnimationBackType`。以普通 `string` 标注的变量仍需按方向收窄。
 
 ```ts
 router.push({ path: '/user', animationType: 'slide-in-right' })

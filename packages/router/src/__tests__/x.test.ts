@@ -626,6 +626,20 @@ describe('uni-app x adapter', () => {
     expect(router.currentRoute.value.fullPath).toBe('/pages/home?from=guard')
   })
 
+  it('maps redirect replace fields in the H5 bridge', async () => {
+    const { router, app } = setup()
+    const nativeRouter = new FakeVueRouter()
+    app.use(nativeRouter)
+    router.beforeEach(to => to.path === '/pages/detail'
+      ? { path: '/pages/home', replace: true }
+      : undefined)
+
+    await nativeRouter.push({ path: '/pages/detail', query: {}, meta: {} })
+
+    expect(router.currentRoute.value.path).toBe('/pages/home')
+    expect((nativeRouter.currentRoute.value as NativeRoute & { replace?: boolean }).replace).toBe(true)
+  })
+
   it('does not duplicate afterEach when onAppRoute follows the H5 vue-router hook', () => {
     const { router, app } = setup()
     const nativeRouter = new FakeVueRouter()

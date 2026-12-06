@@ -1,13 +1,15 @@
 /// <reference types="@dcloudio/types" />
 
-import type { AnimationBackType, AnimationType, RouteBackLocation, RouteLocationBase, RouteLocationObject, RouteNavigationOptions, Router, RouteRecordRaw } from '@wot-ui/router'
+import type { AnimationBackType, AnimationOpenType, AnimationType, RouteBackLocation, RouteLocationBase, RouteLocationObject, RouteNavigationOptions, Router, RouteRecordRaw } from '@wot-ui/router'
 
 type Equal<A, B> = [A] extends [B] ? [B] extends [A] ? true : false : false
 type Assert<T extends true> = T
 
 // 同时检查缺少和多余的动画值，且从构建后的公开入口导入类型。
-export type ShowAnimationsMatchUni = Assert<Equal<AnimationType, NonNullable<UniNamespace.NavigateToOptions['animationType']>>>
+export type ShowAnimationsMatchUni = Assert<Equal<AnimationOpenType, NonNullable<UniNamespace.NavigateToOptions['animationType']>>>
 export type BackAnimationsMatchUni = Assert<Equal<AnimationBackType, NonNullable<UniNamespace.NavigateBackOptions['animationType']>>>
+// 旧版 AnimationType 保持显示动画别名，保障既有打开动画调用可编译。
+export type LegacyAnimationType = Assert<Equal<AnimationType, AnimationOpenType>>
 
 declare const router: Router
 declare const show: AnimationType

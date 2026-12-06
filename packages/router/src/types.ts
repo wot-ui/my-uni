@@ -7,10 +7,16 @@ export type LocationQuery = Record<string, LocationQueryValue | Exclude<Location
 export type RouteMeta = Record<string | number | symbol, unknown>
 
 /** 窗口显示动画，用于页面打开及 pages.json 的窗口配置。 */
-export type AnimationType = 'auto' | 'none' | 'slide-in-right' | 'slide-in-left' | 'slide-in-top' | 'slide-in-bottom' | 'fade-in' | 'zoom-out' | 'zoom-fade-out' | 'pop-in'
+export type AnimationOpenType = 'auto' | 'none' | 'slide-in-right' | 'slide-in-left' | 'slide-in-top' | 'slide-in-bottom' | 'fade-in' | 'zoom-out' | 'zoom-fade-out' | 'pop-in'
 
 /** 窗口关闭动画，用于返回上一页面。 */
 export type AnimationBackType = 'auto' | 'none' | 'slide-out-right' | 'slide-out-left' | 'slide-out-top' | 'slide-out-bottom' | 'fade-out' | 'zoom-in' | 'zoom-fade-in' | 'pop-out'
+
+/**
+ * @deprecated 旧版显示动画别名，等价于 `AnimationOpenType`。
+ * 新代码请使用 `AnimationOpenType`；返回动画请使用 `AnimationBackType`。
+ */
+export type AnimationType = AnimationOpenType
 
 export type RGBAColor = `rgba(${number}, ${number}, ${number}, ${number})`
 export type HEXColor = `#${string}`
@@ -19,7 +25,7 @@ export type PercentageSize = `${number}%`
 export type ThemeVar = `@${string}`
 
 export interface RouteLocationBase {
-  animationType?: AnimationType
+  animationType?: AnimationOpenType
   animationDuration?: number
 }
 
@@ -34,7 +40,7 @@ export type RouteNavigationOptions = {
   animationDuration?: number
   delta?: number
 } & (
-  | { navType?: Exclude<NavType, 'back'>, animationType?: AnimationType }
+  | { navType?: Exclude<NavType, 'back'>, animationType?: AnimationOpenType }
   | { navType: 'back', animationType?: AnimationBackType }
 )
 
@@ -204,7 +210,7 @@ interface AppPlus {
    *
    * @desc App
    */
-  animationType?: AnimationType
+  animationType?: AnimationOpenType
   /**
    * 窗口显示动画的持续时间，单位为 ms
    *
@@ -1269,7 +1275,7 @@ export interface GlobalStyle {
    *
    * @desc App
    */
-  'animationType'?: AnimationType
+  'animationType'?: AnimationOpenType
   /**
    * 窗口显示动画的持续时间，单位为 ms
    *

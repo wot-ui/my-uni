@@ -56,6 +56,9 @@ jobs:
       - name: Check packed router entries
         run: pnpm -F @wot-ui/router check:package
 
+      - name: Build router for workspace consumers
+        run: pnpm build:router
+
       # This invokes uni-pages and regenerates src/typed-router.d.ts.
       - name: Build H5
         run: pnpm build:h5

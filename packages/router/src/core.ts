@@ -162,7 +162,8 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
   }
 
   async function navigate(to: RouteLocationRaw, type: NavType, redirectCount = 0): Promise<void> {
-    const finalType = (typeof to === 'object' && to.navType) || type || 'push'
+    const finalType = (typeof to === 'object' && to.navType)
+      || (type === 'push' && typeof to === 'object' && to.replace ? 'replace' : type || 'push')
     if (finalType === 'back')
       return performUniNavigate(finalType, '', typeof to === 'object' ? to : undefined)
 

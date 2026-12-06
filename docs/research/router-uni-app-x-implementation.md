@@ -57,7 +57,7 @@ uni-app H5 的运行时本身通过 `app.use(vueRouter)` 安装内部路由；`i
 
 - 该能力依赖 uni H5 运行时内部实现而不是公开 API；若 SDK 改变 `app.router`/vue-router 插件行为，桥接可能失效。
 - 暂未实现 Vue Router 的组件内守卫 `onBeforeRouteLeave/Update/Enter`，也没有复用 Vue Router 的 `beforeResolve` 原生钩子，而是由共享流水线统一执行。
-- H5 守卫重定向只把 `navType: 'replace'` 映射为 Vue Router 的 `replace`；`pushTab`/`replaceAll` 不能通过单次 vue-router 重定向表达。
+- H5 守卫重定向把 `navType: 'replace'` 或未显式指定 `navType` 时的 `replace: true` 映射为 Vue Router 的 `replace`；`pushTab`/`replaceAll` 不能通过单次 vue-router 重定向表达。
 - 非 H5 仍无法对系统返回、iOS 侧滑、navigator、原生 tabBar 实施可等待的异步取消；`onBackPress` 同步且不可 async，`onBeforeAppRoute` 只能同步重写，不能取消。
 
 ## 原生模拟器运行验证（历史记录：2026-11-11、2026-11-13，5.33 SDK）

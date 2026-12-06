@@ -300,12 +300,13 @@ export function createRouter(options: RouterOptions): RouterX {
 
   function redirectTarget(error: GuardRedirectError) {
     const resolved = internals.resolve(error.to)
-    const navType = typeof error.to === 'object' && error.to ? error.to.navType : undefined
+    const location = typeof error.to === 'object' && error.to ? error.to : undefined
+    const navType = location?.navType
     return {
       path: resolved.path,
       query: resolved.query,
       hash: resolved.hash || undefined,
-      replace: navType === 'replace',
+      replace: navType === 'replace' || (!navType && location?.replace === true),
     }
   }
 
