@@ -1,0 +1,14 @@
+<script setup lang="ts">
+import { onLaunch } from '@dcloudio/uni-app'
+import { record, state } from './router'
+
+onLaunch((options) => {
+  state.launch = JSON.stringify(options ?? {})
+  record('launch', state.launch)
+})
+</script>
+
+<style>
+.page { padding: 16px; background-color: #f5f7fa; }
+.status { padding: 12px; background-color: #ffffff; margin-bottom: 12px; }
+</style>

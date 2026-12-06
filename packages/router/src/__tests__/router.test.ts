@@ -381,6 +381,30 @@ describe('createRouter - 路由器创建', () => {
       expect(uni.redirectTo).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages/index' }))
     })
 
+    it('应该支持 replace 字段替换当前页面', async () => {
+      const router = createRouter({ routes })
+      await router.push({ path: '/pages/index', replace: true })
+
+      expect(uni.redirectTo).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages/index' }))
+      expect(uni.navigateTo).not.toHaveBeenCalled()
+    })
+
+    it('应该让显式 navType 覆盖 replace 字段', async () => {
+      const router = createRouter({ routes })
+      await router.push({ path: '/pages/index', replace: true, navType: 'push' })
+
+      expect(uni.navigateTo).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages/index' }))
+      expect(uni.redirectTo).not.toHaveBeenCalled()
+    })
+
+    it('不应该让 replace 字段覆盖显式导航方法', async () => {
+      const router = createRouter({ routes })
+      await router.replaceAll({ path: '/pages/index', replace: true })
+
+      expect(uni.reLaunch).toHaveBeenCalledWith(expect.objectContaining({ url: '/pages/index' }))
+      expect(uni.redirectTo).not.toHaveBeenCalled()
+    })
+
     it('应该使用路由对象中的 navType 进行 Tab 切换', async () => {
       const router = createRouter({ routes })
       await router.push({ path: '/pages/index', navType: 'pushTab' })
