@@ -640,6 +640,41 @@ describe('uni-app x adapter', () => {
     expect((nativeRouter.currentRoute.value as NativeRoute & { replace?: boolean }).replace).toBe(true)
   })
 
+  it('replaces the blocked entry when a guard redirect has replace: true', async () => {
+    const router = createRouter({
+      routes: [
+        { path: '/pages/home', name: 'home' },
+        { path: '/pages/detail', name: 'detail' },
+        { path: '/pages/user', name: 'user' },
+      ],
+    })
+    const app = createApp({})
+    router.install(app)
+    disposals.push(router.dispose)
+    const nativeRouter = createVueRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: {}, meta: { route: 'pages/home' } },
+        { path: '/pages/home', component: {}, meta: { route: 'pages/home' } },
+        { path: '/pages/detail', component: {}, meta: { route: 'pages/detail' } },
+        { path: '/pages/user', component: {}, meta: { route: 'pages/user' } },
+      ],
+    })
+    app.use(nativeRouter)
+    await nativeRouter.isReady()
+    await nativeRouter.push('/pages/home')
+    router.beforeEach(to => to.path === '/pages/detail'
+      ? { path: '/pages/user', replace: true }
+      : undefined)
+
+    await nativeRouter.push('/pages/detail')
+    expect(nativeRouter.currentRoute.value.path).toBe('/pages/user')
+
+    nativeRouter.back()
+    await vi.waitFor(() => expect(nativeRouter.currentRoute.value.path).toBe('/'))
+    expect(router.currentRoute.value.path).toBe('/pages/home')
+  })
+
   it('does not duplicate afterEach when onAppRoute follows the H5 vue-router hook', () => {
     const { router, app } = setup()
     const nativeRouter = new FakeVueRouter()
