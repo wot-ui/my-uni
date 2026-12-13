@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-12-05T05:54:23.851Z",
+  "baselineCommit": "86c1e26b71998aa1ea5b774d7f57461fd51db16c",
+  "baselineDate": "2026-11-20",
+  "worktreeDirty": true,
+  "note": "本轮在未提交工作区执行；tarball 由本地工作树 pack，不是发布版本。",
+  "toolchain": {
+    "node": "v22.19.0",
+    "pnpm": "9.15.9",
+    "macOS": "27.2.1",
+    "xcode": "27.2 (27B52)",
+    "iosSimulator": {
+      "model": "iPhone 15 Pro",
+      "os": "iOS 17.2",
+      "udid": "3600F23E-6B31-4154-8766-77D24BD0B9A6",
+      "runtime": "5.36.101092/536"
+    },
+    "android": {
+      "emulator": "Pixel_3a_API_34_extension_level_7_arm64-v8a",
+      "api": 34,
+      "base": "io.dcloud.uniappx 5.36.101476/536"
+    },
+    "harmony": {
+      "device": "OpenHarmony emulator",
+      "os": "OpenHarmony-6.0.0.47",
+      "sdk": "emulator 6.0.0.48(SP1DEVC00E47R4P11log)",
+      "hdc": "127.0.0.1:5557"
+    },
+    "wechat": {
+      "tool": "1.06.2504030",
+      "baseLibrary": "3.18.1",
+      "appId": "touristappid"
+    },
+    "uniAppX": "5.36.2026111207-alpha",
+    "compileTarget": "Vapor + TS + bytecode (App); VDOM (H5/微信)"
+  },
+  "package": {
+    "tarball": "wot-ui-router-1.2.0.tgz",
+    "sha256": "96896081394760b1b5966ed9a541adc68bd45c6415ea5c693f4810ffb2df8392"
+  },
+  "cGate": {
+    "vitest": {
+      "files": 7,
+      "tests": 204,
+      "passed": 204
+    },
+    "types": {
+      "fixtures": 15,
+      "checks": 24,
+      "passed": true
+    },
+    "packageCheck": {
+      "passed": true,
+      "detail": "Packed ESM/CJS entries and runtime dependency boundaries passed."
+    }
+  },
+  "artifacts": {
+    "h5": {
+      "path": "examples/router-x/unpackage/verification/20261205/h5/assets.sha256",
+      "sha256": "34a7d8f82bb5ee47facb8da833f3d6f150074a6cccc745a2b3fa1ceb8b0a7f1a",
+      "bytes": 1495
+    },
+    "mpWeixin": {
+      "path": "examples/router-x/unpackage/verification/20261205/mp-weixin/assets.sha256",
+      "sha256": "781a0755c2c4424378837ee08d4c2d1f8841dbcf52de2ed98fb589f432cbc691",
+      "bytes": 4487
+    },
+    "android": {
+      "path": "examples/router-x/unpackage/verification/20261205/android/assets.sha256",
+      "sha256": "13a3bf77dceabb4ce89154d8ccb5147777405a62b78e0107a2267e31a1102f23",
+      "bytes": 3469
+    },
+    "ios": {
+      "path": "examples/router-x/unpackage/verification/20261205/ios/assets.sha256",
+      "sha256": "85a7f1a698032d020d3a36974e5f919ee9da9c9b9d19601bcd0d04a7a1052ee9",
+      "bytes": 2460
+    },
+    "harmony": {
+      "hap": {
+        "path": "examples/router-x/unpackage/verification/20261205/harmony/router-x-signed.hap",
+        "sha256": "2be1b9f9078666459397008e4a10a57fd1c2f62595dd1b68155fe31dd88c3c37",
+        "bytes": 39920490
+      },
+      "unsignedHapSha256": "d6a2de49aac20e4f955df5c32ef87e588eabf4421daf38f3f646c2372703974d",
+      "signature": "OpenHarmony.p12 debug profile (localSign); verify-app success",
+      "verified": true
+    }
+  },
+  "scenarios": {
+    "h5": {
+      "source": "h5-smoke.json",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "note": "Chrome CDP；同一轮 11/11，未捕获异常 0。"
+    },
+    "mpWeixin": {
+      "source": "mp-weixin-smoke.json",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "note": "微信开发者工具（非真机）；reLaunch 一次瞬时失败后重试通过，已记录在 smoke 日志。"
+    },
+    "android": {
+      "result": "通过（核心 10 场景）",
+      "evidence": {
+        "r01": "android-clean-r01-home.png/.json",
+        "r02": "android-clean-r02-async-push.png/.json",
+        "r03": "android-cdp-r03-cancel.json",
+        "r04": "android-cdp-r04-redirect.json",
+        "r05": "android-cdp-r05-repeat.json",
+        "r06": "android-clean-r06-relaunch-home-settled.png/.json",
+        "r07": "android-cdp-r07-native.png",
+        "r08": "android-cdp-r08-navigator-component-pass.png/.json",
+        "r09": "android-cdp-r09-tab.json / android-cdp-r09-native-tabbar-final.json",
+        "r10": "android-cdp-r10-system-back-final.json"
+      },
+      "limitation": "高频 adb swipe/input 触发模拟器 System UI ANR；已改用 CDP 驱动并重启 System UI 获得干净截图。属模拟器输入压力，不是路由失败；真机未测。"
+    },
+    "ios": {
+      "result": "通过 10/10",
+      "evidence": "ios/RouterXUITests-20261205-final.xcresult；screenshots/ios-r01..r10；ocr-all.log",
+      "testNames": [
+        "testR01HomeLaunch",
+        "testR02AsyncPushQuery",
+        "testR03Cancel",
+        "testR04GuardRedirect",
+        "testR05SamePathNewParams",
+        "testR06ReplaceAndReplaceAll",
+        "testR07DirectUniNavigation",
+        "testR08Navigator",
+        "testR09PushTabAndNativeTabBar",
+        "testR10SwipeBack"
+      ],
+      "note": "旧 3/3 XCUITest 因点击容器元素被判无效，已归档 invalid-old-xcuitest；新用例用 Vision OCR 断言。"
+    },
+    "harmony": {
+      "result": "通过 10/10（模拟器）",
+      "evidence": "harmony/harmony-r01..r10*.jpeg；ocr-all.log；router-x-signed.hap；verify.log",
+      "note": "在安装的 Huawei_Phone_API20 模拟器上卸载旧签名包后安装本轮 HAP；截图建议坐标为 1316×2832。"
+    }
+  },
+  "invalidatedEvidence": [
+    "ios/invalid-old-xcuitest：旧 XCUITest 通过 3 个容器点击用例，未断言路由，误判。",
+    "android/android-r08-navigator.png、android-r08-navigator2.png、android-r09-tabbar.png 等探索截图；有效 R08 见 android-cdp-r08-navigator-component-pass。",
+    "harmony/invalid：含黑屏/旧标签截图，已隔离。"
+  ],
+  "blockers": [
+    "微信真机、低版本基础库（<3.18）未测。",
+    "Android/iOS/HarmonyOS 真机未测；APK/IPA/HAP 均为调试/本地签名，不等于发布签名。",
+    "HarmonyOS AGC 发布证书与上架流程未验证。",
+    "HBuilder V iOS 模拟器基座自身问题（setTimeout/基座检测）仍在历史记录中，未声称已修复。"
+  ],
+  "supportBoundary": "五端均为实验/条件支持；不构成生产发布声明。"
+}

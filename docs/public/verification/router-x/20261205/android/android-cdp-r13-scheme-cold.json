@@ -1,0 +1,26 @@
+{
+  "route": "/pages/home/index",
+  "result": "",
+  "counts": {
+    "before": 0,
+    "enter": 0,
+    "resolve": 0,
+    "after": 1
+  },
+  "trace": [
+    "launch:/:{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"appScheme\":\"uniappx://pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26\",\"appLink\":null}",
+    "home-load:/:home-1",
+    "home-show:/:home-1",
+    "after:/pages/home/index",
+    "home-ready:/pages/home/index:home-1"
+  ],
+  "startupQuery": "{}",
+  "launch": "{\"path\":\"pages/home/index\",\"query\":{},\"scene\":1001,\"referrerInfo\":{},\"appScheme\":\"uniappx://pages/home/index?from=direct&text=%E4%B8%AD%E6%96%87%25%26\",\"appLink\":null}",
+  "pages": [
+    {
+      "route": "pages/home/index",
+      "options": {},
+      "pageId": null
+    }
+  ]
+}

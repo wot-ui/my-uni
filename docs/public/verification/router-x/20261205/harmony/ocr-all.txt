@@ -1,0 +1,103 @@
+== r01-home
+855	72	01:31
+1201	76	100
+658	210	Router x 探索
+308	385	/pages/home/index
+514	512	fpath"'pages/home/index”，'query：
+415	575	f，'scene"：1001，"referrerInfo"
+496	640	f，"appScheme"：null，'appLink"；null｝
+150	706	0/0/0/1
+== r02-async-push
+857	74	01:06
+1178	78	ol 100
+660	212	Detail
+625	376	/pages/detail/index?id=1&text=%E4%B8%AD
+428	442	%E6%96%87%25%26&wait=1
+154	517	SuCcess
+308	582	/pages/nome/index
+625	641	/pages/detail/index?id=1&text=%E4%B8%AD
+== r03-cancel
+855	72	01:31
+1201	76	100
+658	210	Router x 探索
+306	387	/pages/home/inaex
+319	451	NavigationCancellea
+668	512	at a entry （entry/src/main/resources/resfile/
+553	580	uni-app-x/apps/HBuilder/www/assets/
+273	644	vendor.js:1:5546）
+== r04-redirect
+855	74	01:31
+1199	76	100
+656	210	分包页
+362	381	/sub/target?from=guard
+154	451	SuCcess
+514	578	fpath"'pages/home/index”，'query"：
+417	641	f，'scene"：1001, referrerInfo"
+498	706	f， "appScheme"：null，'appLink"：null｝
+== r05-samepath
+857	74	01:08
+1203	76	100
+660	212	Detail
+372	378	/pages/detail/index?id=2
+154	451	SuCcess
+625	508	/pages/detail/index?id=1&text=%E4%B8%AD
+426	574	%E6%96%87%25%26&wait=1
+372	643	/pages/detail/index?id=2
+514	776	fpath"：'pages/home/index”， query"：
+422	841	0, scene"：1001，"referrerlnfo"：
+498	902	t"appScheme"；null，"appLink"；null｝
+152	969	2/1/2/3
+== r06-replace
+857	74	01:14
+1205	76	100
+656	210	分包页
+380	381	/sub/target?from=replace
+154	451	SuCcesS
+372	514	/pages/detail/index?id=2
+372	577	/pages/detail/index?id=2
+498	836	t, appScheme"；null，'appLink"；null｝
+== r07-direct-uni
+855	74	01:31
+1203	76	100
+660	212	Detail
+434	378	/pages/detail/index?id=native
+154	451	SuCcess
+308	517	/pages/nome/index
+434	576	/pages/detail/index?id=native
+516	710	fpath"'pages/home/index”，'query"：
+== r08-navigator
+857	74	01:33
+1205	76	100
+656	210	分包页
+409	384	/sub/target?from=navigator
+154	451	SuCcesS
+306	519	/pages/nome/inaex
+434	576	/pages/detail/index?id=native
+514	710	fpath"'pages/home/index”，'query"：
+== r09-tab
+855	74	01:31
+1207	76	100
+658	212	Tab
+280	380	/pages/tab/index
+154	451	SuCcess
+308	517	/pages/nome/index
+434	576	/pages/detail/index?id=native
+516	710	fpath"'pages/home/index”，'query"：
+== r09-native-tabbar
+857	74	01:32
+1197	76	100
+656	210	Router x 探索
+430	348	after:/sub/target?from=guard
+644	418	target-ready:/sub/target?from=guara:target-2
+456	482	target-unload:/sub/target?from
+259	552	=guara:target-2
+627	615	home-show:/sub/target?from=guard:home-1
+== r10-back
+857	72	01:34
+1197	76	100
+656	210	Router x 探索
+631	348	detail-load-after-sync:/pages/detail/index?id
+255	413	=native:detail-3
+498	480	detail-show:/pages/detail/index?id
+255	545	=native:detail-3
+502	613	detail-ready:/pages/detail/index?id

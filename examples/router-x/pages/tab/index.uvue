@@ -1,0 +1,18 @@
+<template>
+  <view class="page">
+    <route-status />
+    <button id="home" @click="home">回首页 Tab</button>
+  </view>
+</template>
+
+<script setup lang="ts">
+import { onLoad, onReady, onShow } from '@dcloudio/uni-app'
+import RouteStatus from '../../components/route-status.vue'
+import { navigate, nextPageId, record, router } from '../../router'
+
+const pageId = nextPageId('tab')
+onLoad(() => record('tab-load', pageId))
+onShow(() => record('tab-show', pageId))
+onReady(() => record('tab-ready', pageId))
+const home = () => navigate(() => router.pushTab('/pages/home/index'))
+</script>
