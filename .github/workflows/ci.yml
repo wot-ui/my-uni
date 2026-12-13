@@ -17,18 +17,15 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node-version }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9.9.0
-          run_install: false
+        uses: pnpm/action-setup@v5
 
       - name: Get pnpm store directory
         shell: bash
@@ -36,7 +33,7 @@ jobs:
           echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
 
       - name: Setup pnpm cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ${{ env.STORE_PATH }}
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -76,34 +73,38 @@ jobs:
         run: pnpm build:app-ios
 
       - name: Upload WeChat Mini Program artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: wechat-miniprogram-build
           path: dist/build/mp-weixin/
+          if-no-files-found: error
           retention-days: 7
 
       - name: Upload H5 artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: h5-build
           path: dist/build/h5/
+          if-no-files-found: error
           retention-days: 7
 
       - name: Upload iOS artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-build
-          path: dist/build/app-ios/
+          path: dist/build/app/
+          if-no-files-found: error
           retention-days: 7
 
       - name: Build Docs (VitePress)
         run: pnpm -C docs run docs:build
 
       - name: Upload Docs artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: docs-build
           path: docs/.vitepress/dist/
+          if-no-files-found: error
           retention-days: 7
 
       - name: Build summary
