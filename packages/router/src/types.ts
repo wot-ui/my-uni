@@ -1,4 +1,6 @@
 import type { App, Ref } from 'vue'
+import type { NavigationErrorHandler } from './navigation'
+import type { ResultOptions, RouterStack } from './stack'
 
 export type RouteParams = Record<string, string | string[]>
 
@@ -45,6 +47,7 @@ export type RouteNavigationOptions = {
 )
 
 export interface RouteRecordRaw {
+  isTabBar?: boolean
   /**
    * 路由路径
    */
@@ -1468,6 +1471,11 @@ export interface RouterTypeConfig {}
 
 type RegisteredRouteValue<Key extends 'path' | 'name'>
   = RouterTypeConfig extends Record<Key, infer Value extends string> ? Value : string
+type ParamObject = Record<string, string | string[] | undefined>
+type RegisteredParamMap
+  = RouterTypeConfig extends { strict: true, params: infer Value extends Record<string, ParamObject> } ? Value : object
+type RegisteredNamePathMap
+  = RouterTypeConfig extends { names: infer Value extends Record<string, string> } ? Value : object
 
 type RouteValue<Value extends string> = RouterTypeConfig extends { strict: true }
   ? Value
@@ -1478,10 +1486,30 @@ export type RoutePath = RouteValue<RegisteredRouteValue<'path'> | `${RegisteredR
 /** 导航名称。 */
 export type RouteName = RouteValue<RegisteredRouteValue<'name'>>
 
-interface RouteLocationObjectBase {
-  path?: RoutePath
-  name?: RouteName
-  params?: RouteParams
+type ParamsForSinglePath<Path extends string>
+  = Path extends keyof RegisteredParamMap ? RegisteredParamMap[Path] : RouteParams
+
+type ParamsForPath<Path extends string>
+  = Path extends keyof RegisteredParamMap ? RegisteredParamMap[Path]
+    : Path extends `${infer Base}?${string}` ? ParamsForSinglePath<Base> : RouteParams
+
+type ParamsForName<Name extends string>
+  = Name extends keyof RegisteredNamePathMap ? ParamsForPath<RegisteredNamePathMap[Name]> : RouteParams
+
+type ParamsField<Params>
+  = Record<never, never> extends Params ? { params?: Params } : { params: Params }
+
+type PathTarget<Path extends RoutePath = RoutePath>
+  = Path extends unknown ? { path: Path, name?: never } & ParamsField<ParamsForPath<Path>> : never
+
+type NameTarget<Name extends RouteName = RouteName>
+  = Name extends unknown ? { name: Name, path?: RoutePath } & ParamsField<ParamsForName<Name>> : never
+
+type NavigationTarget = keyof RegisteredParamMap extends never
+  ? { path?: RoutePath, name?: RouteName, params?: RouteParams }
+  : PathTarget | NameTarget
+
+type RouteLocationObjectBase = NavigationTarget & {
   query?: LocationQuery
   hash?: string
   replace?: boolean
@@ -1494,6 +1522,14 @@ export type RouteLocationRaw = RoutePath | RouteLocationObject
 
 export interface RouterOptions {
   routes: RouteRecordRaw[]
+  urlMode?: 'legacy' | 'structured'
+  h5Bridge?: boolean
+  onInitialRoute?: (route: RouteLocationNormalized) => void | Promise<void>
+  stack?: ResultOptions
+  navigation?: {
+    concurrency?: 'allow' | 'latest' | 'queue' | 'ignore'
+    preventDuplicate?: boolean
+  }
 }
 
 export type NavigationGuardNext = (
@@ -1515,7 +1551,12 @@ export type NavType = 'push' | 'replace' | 'replaceAll' | 'pushTab' | 'back'
 
 export type RouteBackRaw = number | RouteBackLocation
 
-export interface Router {
+export interface Router extends RouterStack {
+  open: (to: RouteLocationRaw) => Promise<void>
+  isReady: () => Promise<void>
+  onError: (handler: NavigationErrorHandler) => () => void
+  resolve: (to: RouteLocationRaw) => RouteLocationNormalized
+  hasRoute: (name: string) => boolean
   readonly currentRoute: Ref<RouteLocationNormalized>
   readonly routes: RouteRecordRaw[]
   push: (to: RouteLocationRaw) => Promise<any>

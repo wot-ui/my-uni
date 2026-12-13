@@ -1,5 +1,7 @@
 # API 文档
 
+本文覆盖当前仓库源码。自动路由、导航策略、页面栈和检查器的版本范围见 [2.0 迁移与发布准备](./migration-2.0.md)。
+
 ## createRouter
 
 ▸ createRouter(options): `Router`
@@ -28,6 +30,59 @@
 | `afterEach` | `(guard: NavigationHookAfter) => () => void` | 注册全局后置导航守卫，返回移除守卫的函数 |
 | `install` | `(app: App) => void` | Vue 插件安装方法 |
 
+## 自动路由与诊断
+
+`createAutoRouter(config, options?)` 接受虚拟模块的默认导出或页面配置，优先使用已有的 `routes`。第二个参数接受除 `routes` 外的 `RouterOptions`。`flattenPages(config)` 拼接主分包路径并标注 `packageRoot`、`isTabBar`。`diagnosePages(config)` 从原始页面配置返回含 `code`、`level`、`message` 的诊断数组。详见[类型与诊断](./typed-routes.md)。
+
+## 解析与导航状态
+
+| 调用 | 行为 |
+| --- | --- |
+| `router.resolve(to)` | 同步返回规范化对象，不触发守卫和跳转。未注册时抛出 `notFound` |
+| `router.hasRoute(name)` | 按名称查询，返回布尔值 |
+| `router.isReady()` | 首次路由同步且 `onInitialRoute` 完成后兑现，初始化回调抛错时拒绝。安装前或首屏一直取消时保持等待 |
+| `router.open(to)` | 普通页面走 `push`，TabBar 走规范路径的 `pushTab`。TabBar 不接收查询参数和片段 |
+| `router.onError(handler)` | 监听进入调度器的前进导航失败，回调收到错误和原始目标，返回取消监听函数 |
+
+`isNavigationFailure(error, type?)` 区分守卫阻止 `aborted`、被取代或取消 `cancelled`、重复 `duplicated`、未找到 `notFound`、核心重定向超限 `redirectLoop` 与原生失败 `platformError`。业务守卫抛出的异常仍可直接捕获。监听不会吞掉 Promise 拒绝。同步解析、`open` 预检和栈方法的错误请在调用处处理。
+
+## 页面实例与返回结果
+
+`usePageRoute()` 在页面 `setup` 中绑定当时的栈顶页面对象。页面被覆盖后仍可读取自己的快照。`useRoute()` 跟随全局当前路由。没有可用的栈顶页面时 `usePageRoute()` 抛出 `notFound`。
+
+| 调用 | 行为 |
+| --- | --- |
+| `getStack()` / `canGoBack()` | 按栈底到栈顶返回页面信息 / 判断是否至少两页 |
+| `backTo(to, { fallback })` | 从栈顶查找最近匹配，指定查询时按 `fullPath` 匹配，命中当前页时不跳转。未命中默认拒绝，`fallback: true` 会调用 `open` |
+| `pushOrBack(to)` | 等同开启 `fallback` 的 `backTo` |
+| `backOrHome(home?)` | 可返回时退一页，否则 `replaceAll` 到指定地址或路由表首项 |
+| `pushForResult<T>(to, options?)` | 等待直接子页返回 `T`，同一父页面一次只能等待一个结果。仅支持普通入栈 |
+| `backWithResult(value)` | 返回成功后交付结果，若无对应请求则执行 `backOrHome()` |
+
+```ts
+const selected = await router.pushForResult<{ id: string }>('/pages/picker/index', { timeout: 60000 })
+console.log(selected.id)
+```
+
+选择页调用 `await router.backWithResult({ id: '42' })`。超时按单次 `timeout`、全局 `stack.timeout`、默认 30000 毫秒依次取值，`0` 关闭定时器。系统返回或替换页面在下次栈同步时取消等待，卸载也会取消。平台未上报变化时依靠超时，建议保留有限超时并捕获拒绝。
+
+## 开发检查器
+
+```ts
+import { createRouterInspector } from '@wot-ui/router'
+
+if (import.meta.env.DEV) {
+  const inspector = createRouterInspector(router, { limit: 50 })
+  const stop = inspector.subscribe(event => console.debug(event.method, event.type))
+  console.debug(inspector.snapshot().stack.length)
+  import.meta.hot?.dispose(() => {
+    stop()
+    inspector.dispose()
+  })
+}
+```
+
+检查器按方法记录 `push`、`replace`、`replaceAll`、`pushTab`、`open` 的开始、成功与失败，默认保留最近 100 个事件。`open` 内部调用另一个方法时，两次调用都会记录。成功事件的 `route` 来自原目标解析，重定向后的实际状态看 `snapshot().currentRoute`。直接调用 `uni` 和系统返回不生成方法事件。快照含业务参数，仅供本地调试；请勿直接上传日志。再次创建会卸载旧检查器。
 
 ## useRouter
 
@@ -53,7 +108,7 @@
 
 > App Vapor 不支持 `$Route`，请使用 `useRoute()`。
 
->不可以脱离 Vue 上下文使用，且只能在页面`mount`之后才可与使用。当使用场景为外部链接跳转进入或H5页面刷新时，默认从当前链接中取得query参数并放在`Route`的`query`字段中，这种场景建议走`onLoad`声明周期获取参数。
+> 在 Vue 上下文中调用。外链直达或 H5 刷新时，首屏同步前仍可能读到初始值。可在 `onLoad` 读取入参或等 `router.isReady()` 完成后读取当前路由。
 
 ### 返回值
 
@@ -65,26 +120,26 @@
 
 ### push方法
 
-▸ router.push(target:RouteLocationRaw): void
+`router.push(target: RouteLocationRaw): Promise<void>`
 
 保留当前页面，跳转到应用内的某个页面，相当于使用 `uni.navigateTo(OBJECT)`。
 
 
 ### pushTab方法
 
-▸ router.pushTab(target:RouteLocationRaw): void
+`router.pushTab(target: RouteLocationRaw): Promise<void>`
 
 跳转到 tabBar 页面，并关闭其他所有非 tabBar 页面，相当于使用 `uni.switchTab(OBJECT)`。
 
 ### replace方法
 
-▸ router.replace(target:RouteLocationRaw): void
+`router.replace(target: RouteLocationRaw): Promise<void>`
 
 关闭当前页面，跳转到应用内的某个页面，相当于使用 `uni.redirectTo(OBJECT)`。
 
 ### replaceAll方法
 
-▸ router.replaceAll(target:RouteLocationRaw): void
+`router.replaceAll(target: RouteLocationRaw): Promise<void>`
 
 关闭所有页面，打开到应用内的某个页面，相当于使用 `uni.reLaunch(OBJECT)`。
 
@@ -108,7 +163,7 @@
 
 ## 路由补全类型
 
-以下补全类型及生成工具尚未发布，已发布的 `1.1.2` 不包含这些 API。源码接入见[路径与名称补全](./typed-routes.md)。
+`1.2.0` 已支持补全类型与 `/typed-routes`，新版插件入口及接入方式见[路径与名称补全](./typed-routes.md)。
 
 以下类型从 `@wot-ui/router` 导出：
 

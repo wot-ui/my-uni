@@ -163,6 +163,7 @@ var _hmt = _hmt || [];
               { text: '基础用法', link: '/guide/router/usage' },
               { text: '路径与名称补全', link: '/guide/router/typed-routes' },
               { text: 'API 参考', link: '/guide/router/api' },
+              { text: '2.0 迁移与发布准备', link: '/guide/router/migration-2.0' },
               { text: '常见问题', link: '/guide/router/common-problems' },
             ],
           },

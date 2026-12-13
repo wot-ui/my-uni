@@ -19,13 +19,17 @@ declare namespace WotRouterPages {
 declare module 'virtual:uni-pages' {
   export const pages: WotRouterPages.PageRoute[]
   export const subPackages: WotRouterPages.SubPackage[]
-  const config: { pages: typeof pages, subPackages: typeof subPackages }
+  export const tabBar: { list: { pagePath: string, [key: string]: unknown }[], [key: string]: unknown }
+  export const routes: (WotRouterPages.PageRoute & { path: string, isTabBar?: boolean })[]
+  const config: { pages: typeof pages, subPackages: typeof subPackages, tabBar?: typeof tabBar, routes?: typeof routes }
   export default config
 }
 
 declare module 'virtual:wot-pages' {
   export const pages: WotRouterPages.PageRoute[]
   export const subPackages: WotRouterPages.SubPackage[]
-  const config: { pages: typeof pages, subPackages: typeof subPackages }
+  export const tabBar: { list: { pagePath: string, [key: string]: unknown }[], [key: string]: unknown }
+  export const routes: (WotRouterPages.PageRoute & { path: string, isTabBar?: boolean })[]
+  const config: { pages: typeof pages, subPackages: typeof subPackages, tabBar?: typeof tabBar, routes?: typeof routes }
   export default config
 }

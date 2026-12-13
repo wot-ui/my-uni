@@ -9,7 +9,7 @@
 ## 安装路由包
 
 ::: warning 路由补全功能的版本范围
-本页的安装命令用于已发布的 router。路由信息插件和路径补全入口尚未发布，已发布的 `1.1.2` 不包含 `@wot-ui/router/vite`、`@wot-ui/router/client` 和 `@wot-ui/router/typed-routes`。源码体验与构建步骤见[路径与名称补全](./typed-routes.md#vite-plugin)；正式发布后会在该指南标明首个支持版本。
+`1.2.0` 已提供路径和名称补全、CLI 及 `/typed-routes`。下文的 `/vite`、`/client` 和实验性 `/x` 需要包含这些入口的源码构建，不能直接用于 `1.2.0`。使用 npm 版时可先选用 [CLI](./typed-routes.md#cli) 和手写路由表。
 :::
 
 ::: code-group

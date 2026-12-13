@@ -22,12 +22,21 @@ const require = createRequire(resolve(staging, 'consumer.cjs'))
 const esmConsumer = resolve(staging, 'consumer.mjs')
 writeFileSync(esmConsumer, `
 import assert from 'node:assert/strict'
-import { createRouter } from '@wot-ui/router'
-import { createRouter as createRouterX } from '@wot-ui/router/x'
+import { createAutoRouter, createRouter, createRouterInspector } from '@wot-ui/router'
+import { createAutoRouter as createAutoRouterX, createRouter as createRouterX } from '@wot-ui/router/x'
 import { viteRouterInfo } from '@wot-ui/router/vite'
 import { generateRouteTypes, readPagesJson } from '@wot-ui/router/typed-routes'
 assert.equal(createRouter({ routes: [] }).currentRoute.value.path, '/')
 assert.equal(typeof createRouterX({ routes: [] }).dispose, 'function')
+const config = { pages: [{ path: 'home', name: 'home' }], tabBar: { list: [{ pagePath: 'home' }] } }
+const router = createAutoRouter(config)
+assert.equal(router.resolve({ name: 'home' }).isTabBar, true)
+const inspector = createRouterInspector(router)
+assert.equal(inspector.snapshot().routes[0].path, '/home')
+inspector.dispose()
+const routerX = createAutoRouterX(config)
+assert.equal(routerX.hasRoute('home'), true)
+routerX.dispose()
 assert.equal(typeof viteRouterInfo, 'function')
 assert.equal(typeof generateRouteTypes({}), 'string')
 assert.equal(typeof readPagesJson, 'function')

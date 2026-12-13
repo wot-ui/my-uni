@@ -1,4 +1,6 @@
 # 快速上手
+
+`1.2.0` 用户可从 `@wot-ui/router` 导入 `createRouter` 并传入手写数组，例如 `createRouter({ routes: [{ path: '/pages/index/index', name: 'home' }] })`。下文虚拟模块示例使用源码版插件。
 :::tip
 推荐使用[wot-starter](https://starter.wot-ui.cn)作为参考，已经集成了`@wot-ui/router`和路由信息插件，可以直接使用，无需关心本章节配置。
 :::
@@ -9,32 +11,14 @@
 `viteRouterInfo()` 会读取现有的 `pages.json`，提供 `virtual:uni-pages`。页面注册仍由 uni-app / HBuilderX 管理。Vite 配置见[安装](./installation.md#配置路由信息插件)。
 
 ```ts
-import { createRouter } from '@wot-ui/router'
-// 从虚拟模块导入自动生成的路由信息
-import { pages, subPackages } from 'virtual:uni-pages'
+import { createAutoRouter } from '@wot-ui/router'
+import pagesConfig from 'virtual:uni-pages'
 
-function generateRoutes() {
-  const routes = pages.map((page: any) => {
-    const newPath = `/${page.path}`
-    return { ...page, path: newPath }
-  })
-  if (subPackages && subPackages.length > 0) {
-    subPackages.forEach((subPackage: any) => {
-      const subRoutes = subPackage.pages.map((page: any) => {
-        const newPath = `/${subPackage.root}/${page.path}`
-        return { ...page, path: newPath }
-      })
-      routes.push(...subRoutes)
-    })
-  }
-  return routes
-}
-
-const router = createRouter({
-  routes: generateRoutes() // 路由表信息
-})
+const router = createAutoRouter(pagesConfig)
 export default router
 ```
+
+`createAutoRouter` 优先使用 `pagesConfig.routes`，也能直接处理含 `pages`、`subPackages` 和 `tabBar.list` 的配置。需要追加守卫时可自行修改扁平表后传给 `createRouter({ routes })`。详见[迁移与兼容性](./migration-2.0.md)。
 
 ## 配置main.ts
 

@@ -1,9 +1,9 @@
 import type { ModuleNode, Plugin, ResolvedConfig, ViteDevServer } from 'vite'
-import type { PagesJsonPreprocessOptions } from './typed-routes'
+import type { PagesJsonPreprocessOptions, RouteTypePagesConfig } from './typed-routes'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import process from 'node:process'
-import { pagesJsonToPagesConfig, parseJsonText, preprocessPagesJson, resolvePagesJsonFile, resolveRouteTypesDts, writeRouteTypes } from './typed-routes'
+import { diagnosePages, flattenPages, pagesJsonToPagesConfig, parseJsonText, preprocessPagesJson, resolvePagesJsonFile, resolveRouteTypesDts, writeRouteTypes } from './typed-routes'
 
 export interface ViteRouterInfoOptions extends PagesJsonPreprocessOptions {
   /** 项目根目录，默认使用 Vite 的 root。 */
@@ -18,11 +18,15 @@ export interface ViteRouterInfoOptions extends PagesJsonPreprocessOptions {
   virtual?: boolean
   /** pages.json 读取或类型生成失败时中断构建，默认只记录错误。 */
   failOnError?: boolean
+  /** 输出路径、别名、名称和 TabBar 诊断；设为 error 可中断构建，默认 true。 */
+  diagnostics?: boolean | 'error'
 }
 
 const EMPTY_MODULE = `export const pages = []
 export const subPackages = []
-export default { pages, subPackages }
+export const tabBar = { list: [] }
+export const routes = []
+export default { pages, subPackages, tabBar, routes }
 `
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -41,15 +45,19 @@ function readArray(value: unknown, label: string): Record<string, unknown>[] {
   })
 }
 
-function renderVirtualModule(value: Record<string, unknown>, file: string): string {
+function renderVirtualModule(value: Record<string, unknown>, file: string, config: RouteTypePagesConfig): string {
   const pages = readArray(value.pages, `${file}.pages`)
   const subPackages = readArray(value.subPackages ?? value.subpackages, `${file}.subPackages`).map((pkg, index) => ({
     ...pkg,
     pages: readArray(pkg.pages, `${file}.subPackages[${index}].pages`),
   }))
+  const routes = flattenPages(config)
+  const tabBar = config.tabBar ?? { list: [] }
   return `export const pages = ${JSON.stringify(pages, null, 2)}
 export const subPackages = ${JSON.stringify(subPackages, null, 2)}
-export default { pages, subPackages }
+export const tabBar = ${JSON.stringify(tabBar, null, 2)}
+export const routes = ${JSON.stringify(routes, null, 2)}
+export default { pages, subPackages, tabBar, routes }
 `
 }
 
@@ -95,7 +103,21 @@ export function viteRouterInfo(options: ViteRouterInfoOptions = {}): Plugin {
       if (!isRecord(value))
         throw new Error(`${pagesJson} 顶层必须是对象。`)
       const pagesConfig = pagesJsonToPagesConfig(value, pagesJson)
-      const nextSource = renderVirtualModule(value, pagesJson)
+      const diagnostics = options.diagnostics === false ? [] : diagnosePages(pagesConfig)
+      const errors = diagnostics.filter(item => item.level === 'error')
+      for (const diagnostic of diagnostics) {
+        const message = `[@wot-ui/router] ${diagnostic.message}`
+        if (diagnostic.level === 'error' && options.diagnostics === 'error')
+          continue
+        const warn = (config?.logger as unknown as { warn?: (text: string) => void } | undefined)?.warn
+        if (warn)
+          warn.call(config?.logger, message)
+        else
+          console.warn(message)
+      }
+      if (options.diagnostics === 'error' && errors.length)
+        throw new Error(errors.map(item => item.message).join('\n'))
+      const nextSource = renderVirtualModule(value, pagesJson, pagesConfig)
       if (dts) {
         try {
           writeRouteTypes(pagesConfig, { dts, strict: options.strict })
@@ -110,6 +132,8 @@ export function viteRouterInfo(options: ViteRouterInfoOptions = {}): Plugin {
     }
     catch (error) {
       fail(`读取路由信息失败（${pagesJson}）`, error)
+      if (options.diagnostics === 'error')
+        throw error
       return false
     }
   }

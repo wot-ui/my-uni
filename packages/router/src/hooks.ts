@@ -1,6 +1,7 @@
 import type { Ref } from 'vue'
 import type { RouteLocationNormalized, Router } from './types'
 import { inject, reactive, watch } from 'vue'
+import { getRouterInternals } from './core'
 import { routeKey, routerKey } from './keys'
 
 export function useRouter(): Router {
@@ -13,10 +14,14 @@ export function useRouter(): Router {
   }
 }
 
+export function usePageRoute(): RouteLocationNormalized {
+  return getRouterInternals(useRouter()).pageRoute()
+}
+
 export function useRoute(): RouteLocationNormalized {
   const currentRoute = inject<Ref<RouteLocationNormalized>>(routeKey)
   if (currentRoute) {
-    const route = reactive(currentRoute.value)
+    const route = reactive({ ...currentRoute.value })
     watch(currentRoute, (to) => {
       Object.assign(route, to)
     })

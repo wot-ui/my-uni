@@ -8,28 +8,10 @@
  * 记得注释
  */
 /// <reference types="@wot-ui/router/client" />
-import { pages, subPackages } from 'virtual:uni-pages'
+import { createAutoRouter } from '@wot-ui/router'
+import pagesConfig from 'virtual:uni-pages'
 
-function generateRoutes() {
-  const routes = pages.map((page) => {
-    const newPath = `/${page.path}`
-    return { ...page, path: newPath }
-  })
-  if (subPackages && subPackages.length > 0) {
-    subPackages.forEach((subPackage) => {
-      const subRoutes = subPackage.pages.map((page: any) => {
-        const newPath = `/${subPackage.root}/${page.path}`
-        return { ...page, path: newPath }
-      })
-      routes.push(...subRoutes)
-    })
-  }
-  return routes
-}
-
-const router = createRouter({
-  routes: generateRoutes(),
-})
+const router = createAutoRouter(pagesConfig)
 router.beforeEach((to, from, next) => {
   console.log('🚀 beforeEach 守卫触发:', { to, from })
 

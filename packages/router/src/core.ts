@@ -1,4 +1,5 @@
 import type { App } from 'vue'
+import type { PageUrlReader } from './stack'
 import type {
   LocationQuery,
   NavigationGuard,
@@ -9,25 +10,30 @@ import type {
   RouteLocationNormalized,
   RouteLocationObject,
   RouteLocationRaw,
+  RouteParams,
   Router,
   RouteRecordRaw,
   RouterOptions,
 } from './types'
 import { shallowRef, unref } from 'vue'
+import { createScheduler, NavigationFailure } from './navigation'
+import { createPageState } from './stack'
 import { START_LOCATION_NORMALIZED } from './types'
 import { getUrlParams, normalizeUrl, stringifyQuery } from './utils'
 
 /** 内部平台边界，不从包入口导出。 */
-export type SyncRoute = (path: string, query: LocationQuery) => void
+export type SyncRoute = (path: string, query: LocationQuery, hash?: string) => void
 export type InstallRouter = (app: App, router: Router, syncRoute: SyncRoute) => void
 export type GuardHost = 'core' | 'external'
 
 export interface RouterInternals {
+  pageRoute: () => RouteLocationNormalized
+  dispose: () => void
   resolve: (to: RouteLocationRaw) => RouteLocationNormalized
   runBeforeGuards: (to: RouteLocationNormalized, from: RouteLocationNormalized) => Promise<void>
   runAfterGuards: (to: RouteLocationNormalized, from: RouteLocationNormalized) => void
-  syncRoute: (path: string, query: LocationQuery) => void
-  setGuardHost: (host: GuardHost) => void
+  syncRoute: (path: string, query: LocationQuery, hash?: string) => void
+  setGuardHost: (host: GuardHost, getFailure?: (url: string) => Error | undefined) => void
 }
 
 const routerInternals = new WeakMap<Router, RouterInternals>()
@@ -40,7 +46,7 @@ export function getRouterInternals(router: Router): RouterInternals {
   return internals
 }
 
-export function createRouterCore(options: RouterOptions, install: InstallRouter): Router {
+export function createRouterCore(options: RouterOptions, install: InstallRouter, pageUrl?: PageUrlReader): Router {
   const currentRoute = shallowRef<RouteLocationNormalized>({
     ...START_LOCATION_NORMALIZED,
     params: {},
@@ -49,11 +55,24 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
     style: {},
   })
   const initialRoute = unref(currentRoute)
+  let markReady!: (value: void | PromiseLike<void>) => void
+  const ready = new Promise<void>((done) => {
+    markReady = done
+  })
+  ready.catch(() => {})
   const routes = options.routes || []
+  const structured = options.urlMode === 'structured'
+  let router: Router
+  const pageState = createPageState(() => router, options, pageUrl)
+
+  function formatHash(hash?: string) {
+    return hash && !hash.startsWith('#') ? `#${hash}` : hash || ''
+  }
   const beforeGuards: NavigationGuard[] = []
   const beforeResolveGuards: NavigationGuard[] = []
   const afterGuards: NavigationHookAfter[] = []
   let guardHost: GuardHost = 'core'
+  let getGuardFailure: ((url: string) => Error | undefined) | undefined
 
   // -------------------------
   // 核心跳转逻辑
@@ -66,18 +85,20 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
     if (to.name) {
       const route = routes.find(r => r.name === to.name)
       if (!route) {
-        throw new Error(`您正在尝试访问的路由 '${to.name}' 未在路由表中定义。请检查您的路由配置。`)
+        throw new NavigationFailure('notFound', `您正在尝试访问的路由 '${to.name}' 未在路由表中定义。请检查您的路由配置。`)
       }
       // 合并 params
       const path = fillParams(route.path, to.params)
-      const finalQuery = to.params || {}
+      const params: RouteParams = to.params || {}
+      const finalQuery = structured ? { ...params, ...to.query } : params
+      const hash = structured ? formatHash(to.hash) : to.hash || ''
       return {
         path,
         name: to.name,
         params: to.params || {},
         query: finalQuery,
-        hash: to.hash || '',
-        fullPath: stringifyQuery(path, finalQuery),
+        hash,
+        fullPath: stringifyQuery(path, finalQuery, structured) + (structured ? hash : ''),
         meta: route.meta || {},
         style: route.style || {},
         ...Object.fromEntries(
@@ -88,35 +109,38 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
 
     // 处理 path 匹配
     if (to.path) {
-      return resolvePath(to.path, to.query)
+      return resolvePath(to.path, to.query, to.hash, to.params)
     }
 
     return { ...START_LOCATION_NORMALIZED }
   }
 
-  function resolvePath(path: string, query?: LocationQuery): RouteLocationNormalized {
-    // 简单查找
-    // 注意：这里没有实现复杂的正则匹配，仅做简单全等或前缀匹配
-    // 暂不使用 path-to-regexp
-    const normalizedPath = normalizeUrl(path.split('?')[0])
+  function resolvePath(path: string, query?: LocationQuery, fragment?: string, params?: RouteParams): RouteLocationNormalized {
+    const start = structured ? path.indexOf('#') : -1
+    const hash = structured ? formatHash(fragment ?? (start >= 0 ? path.slice(start) : '')) : ''
+    if (start >= 0)
+      path = path.slice(0, start)
+    const template = structured && path.includes(':') && routes.find(record => record.path === path)
+    const normalizedPath = template ? template.path : normalizeUrl(path.split('?')[0])
     const route = routes.find(
       r => r.path === normalizedPath || r.aliasPath === normalizedPath,
     )
 
     if (!route) {
-      throw new Error(`您正在尝试访问的路由 '${normalizedPath}' 未在路由表中定义。请检查您的路由配置。`)
+      throw new NavigationFailure('notFound', `您正在尝试访问的路由 '${normalizedPath}' 未在路由表中定义。请检查您的路由配置。`)
     }
 
-    const urlParams = getUrlParams(path)
+    const urlParams = template ? {} : getUrlParams(path, structured)
     const finalQuery = { ...urlParams, ...(query || {}) }
+    const targetPath = structured ? fillParams(route.path, params) : normalizedPath
 
     return {
-      path: normalizedPath,
+      path: targetPath,
       name: route?.name,
-      params: {},
+      params: structured && params ? params : {},
       query: finalQuery,
-      hash: '',
-      fullPath: stringifyQuery(normalizedPath, finalQuery),
+      hash,
+      fullPath: stringifyQuery(targetPath, finalQuery, structured) + hash,
       meta: route?.meta || {},
       style: route?.style || {},
       ...Object.fromEntries(
@@ -125,7 +149,17 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
     }
   }
 
-  function fillParams(path: string, params?: Record<string, any>): string {
+  function fillParams(path: string, params?: RouteParams): string {
+    if (structured) {
+      return path.replace(/\/:([^/?]+)(\?)?(?=\/|$)/g, (_match, key: string, optional?: string) => {
+        const value = params && Object.prototype.hasOwnProperty.call(params, key) ? params[key] : undefined
+        if (typeof value === 'string' && value.length)
+          return `/${encodeURIComponent(value)}`
+        if (optional && !value)
+          return ''
+        throw new NavigationFailure('aborted', `Invalid route parameter: ${key}`)
+      }) || '/'
+    }
     if (!params)
       return path
     let res = path
@@ -138,6 +172,13 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
   // -------------------------
   // 导航方法
   // -------------------------
+  const { schedule: navigate, onError } = createScheduler(
+    options.navigation,
+    target => resolve(target).fullPath,
+    () => currentRoute.value === initialRoute ? '' : currentRoute.value.fullPath,
+    execute,
+  )
+
   function push(to: RouteLocationRaw) {
     return navigate(to, 'push')
   }
@@ -151,21 +192,17 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
     return navigate(to, 'pushTab')
   }
   function back(back?: RouteBackRaw) {
-    if (back === undefined || typeof back === 'number') {
-      uni.navigateBack({
-        delta: (back ?? 1) as number,
-      })
-    }
-    else {
-      uni.navigateBack(back)
-    }
+    uni.navigateBack(typeof back === 'object' ? back : { delta: back ?? 1 })
+    Promise.resolve().then(() => pageState.refresh())
   }
 
-  async function navigate(to: RouteLocationRaw, type: NavType, redirectCount = 0): Promise<void> {
+  async function execute(to: RouteLocationRaw, type: NavType, commit: () => void, redirectCount = 0): Promise<void> {
     const finalType = (typeof to === 'object' && to.navType)
       || (type === 'push' && typeof to === 'object' && to.replace ? 'replace' : type || 'push')
-    if (finalType === 'back')
+    if (finalType === 'back') {
+      commit()
       return performUniNavigate(finalType, '', typeof to === 'object' ? to : undefined)
+    }
 
     const targetLocation = resolve(to)
     const fromLocation = unref(currentRoute)
@@ -179,8 +216,8 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
         if (error && (error.message === 'NavigationCancelled' || error.message === 'NavigationRedirect')) {
           if (error.message === 'NavigationRedirect' && error.to) {
             if (redirectCount >= 20)
-              throw new Error('NavigationRedirectLoop')
-            return navigate(error.to, type, redirectCount + 1)
+              throw new NavigationFailure('redirectLoop', 'NavigationRedirectLoop')
+            return execute(error.to, type, commit, redirectCount + 1)
           }
           return Promise.reject(error)
         }
@@ -188,23 +225,9 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
       }
     }
 
-    // 2. 执行实际跳转
-    const url = targetLocation.fullPath
-    try {
-      await performUniNavigate(finalType, url, typeof to === 'object' ? to : undefined)
-
-      // 3. 更新当前路由
-      // 这里移除主动更新，完全依赖 平台适配器的路由同步 来更新状态
-      // 这样可以避免 API 跳转和页面生命周期双重触发 afterEach 的问题
-
-      // 4. 执行后置守卫
-      // 移至 平台适配器的路由同步中触发，确保页面加载完成后执行
-
-      return Promise.resolve()
-    }
-    catch (error: any) {
-      return Promise.reject(error)
-    }
+    commit()
+    await performUniNavigate(finalType, targetLocation.fullPath, typeof to === 'object' ? to : undefined)
+    pageState.refresh()
   }
 
   function matchedRoute(location: RouteLocationNormalized): RouteRecordRaw | undefined {
@@ -242,7 +265,7 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
     return new Promise((resolve, reject) => {
       const success = () => resolve()
       const fail = (error: any) => {
-        reject(new Error(`Navigation failed: ${error.message || error.errMsg || 'Unknown error'}`))
+        reject(getGuardFailure?.(url) ?? new NavigationFailure('platformError', `Navigation failed: ${error.message || error.errMsg || 'Unknown error'}`))
       }
 
       switch (type) {
@@ -304,7 +327,7 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
         const next: NavigationGuardNext = (val) => {
           ;(next as any)._called = true
           if (val === false) {
-            reject(new Error('NavigationCancelled'))
+            reject(new NavigationFailure('aborted', 'NavigationCancelled'))
           }
           else if (val === undefined || val === true) {
             resolve()
@@ -380,7 +403,21 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
     }
   }
 
-  const router: Router = {
+  router = {
+    ...pageState.methods,
+    async open(to) {
+      const route = resolve(to)
+      if (!route.isTabBar)
+        return router.push(to)
+      if (route.hash || Object.keys(route.query).length || (typeof to === 'object' && (to.hash || Object.keys(to.query || {}).length)))
+        throw new NavigationFailure('aborted', 'TabBar does not support query or hash')
+      const matched = matchedRoute(route)
+      await router.pushTab(matched?.path || route.path)
+    },
+    isReady: () => ready,
+    onError,
+    resolve,
+    hasRoute: name => routes.some(route => route.name === name),
     currentRoute,
     routes,
     push,
@@ -395,23 +432,28 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
   }
 
   routerInternals.set(router, {
+    pageRoute: pageState.pageRoute,
+    dispose: pageState.dispose,
     resolve,
     runBeforeGuards: runBeforeNavigation,
     runAfterGuards: (to, from) => {
       afterGuards.forEach(guard => guard(to, from))
     },
     syncRoute,
-    setGuardHost: (host) => {
+    setGuardHost: (host, getFailure) => {
       guardHost = host
+      getGuardFailure = getFailure
     },
   })
 
-  function syncRoute(newPath: string, q: LocationQuery) {
+  function syncRoute(newPath: string, q: LocationQuery, hash = '') {
   // 避免重复更新
-    const newFullPath = stringifyQuery(newPath, q)
+    const fragment = structured ? formatHash(hash) : ''
+    const newFullPath = stringifyQuery(newPath, q, structured) + fragment
 
     // 如果当前路由已经是最新，则跳过更新（避免重复触发）
-    if (router.currentRoute.value.fullPath === newFullPath && sameQuery(router.currentRoute.value.query, q)) {
+    if (currentRoute.value !== initialRoute && router.currentRoute.value.fullPath === newFullPath && sameQuery(router.currentRoute.value.query, q)) {
+      pageState.sync(router.currentRoute.value)
       return
     }
 
@@ -430,7 +472,7 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
       meta: matched?.meta || {},
       params: {},
       query: q,
-      hash: '',
+      hash: fragment,
       fullPath: newFullPath,
       style: matched?.style || {},
       ...Object.fromEntries(
@@ -439,6 +481,9 @@ export function createRouterCore(options: RouterOptions, install: InstallRouter)
     }
 
     router.currentRoute.value = to
+    pageState.sync(to)
+    if (from === initialRoute)
+      markReady(Promise.resolve().then(() => options.onInitialRoute?.(to)))
 
     // H5 由 vue-router 托管前置/后置守卫时，避免同一轮导航重复触发 afterEach。
     if (guardHost === 'core')
