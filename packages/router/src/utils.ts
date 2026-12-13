@@ -1,30 +1,41 @@
+import type { LocationQuery } from './types'
+
 /**
  * 解析 URL 参数
  * @param path 完整路径
  * @returns 参数对象
  */
-export function getUrlParams(path: string): Record<string, string> {
+export function getUrlParams(path: string, repeat = false): LocationQuery {
   const index = path.indexOf('?')
   if (index === -1)
     return {}
 
   const queryStr = path.slice(index + 1)
-  const params: Record<string, string> = {}
+  const params: LocationQuery = Object.create(null)
 
   for (const pair of queryStr.split('&')) {
-    const [key, value] = pair.split('=')
+    const separator = pair.indexOf('=')
+    const key = separator < 0 ? pair : pair.slice(0, separator)
+    const value = separator < 0 ? '' : pair.slice(separator + 1)
     if (key) {
-      // 简单解码，防止编码问题
+      let name = key
+      let decoded = value
       try {
-        params[decodeURIComponent(key)] = value ? decodeURIComponent(value) : ''
+        name = decodeURIComponent(key)
+        decoded = decodeURIComponent(value)
       }
       catch (error) {
         console.error(error)
-        params[key] = value || ''
+        name = key
       }
+      const previous = params[name]
+      if (repeat && previous !== undefined)
+        params[name] = Array.isArray(previous) ? [...previous, decoded] : [previous, decoded]
+      else
+        params[name] = decoded
     }
   }
-  return params
+  return { ...params }
 }
 
 /**
@@ -33,15 +44,16 @@ export function getUrlParams(path: string): Record<string, string> {
  * @param query 参数对象
  * @returns 完整路径
  */
-export function stringifyQuery(path: string, query: Record<string, any>): string {
+export function stringifyQuery(path: string, query: Record<string, any>, repeat = false): string {
   if (!query || Object.keys(query).length === 0)
     return path
 
   const queryStr = Object.keys(query)
     .filter(key => query[key] !== undefined && query[key] !== null)
-    .map((key) => {
+    .flatMap((key) => {
       const val = query[key]
-      return `${encodeURIComponent(key)}=${encodeURIComponent(String(val))}`
+      const values = repeat && Array.isArray(val) ? val : [val]
+      return values.filter(item => item != null).map(item => `${encodeURIComponent(key)}=${encodeURIComponent(String(item))}`)
     })
     .join('&')
 

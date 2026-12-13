@@ -1,7 +1,7 @@
 # 路径与名称补全
 
-::: warning 发布状态：未发布
-本页介绍的是尚未发布的新功能。已发布的 `@wot-ui/router@1.1.2` 不包含 `RouterTypeConfig`、`@wot-ui/router/typed-routes` 和 `@wot-ui/router/vite` 入口；请勿直接用该版本照搬下面的配置。源码开发可按下文先构建 router，正式发布时会补充首个支持版本。
+::: warning 版本范围
+`1.2.0` 已支持 `RouterTypeConfig`、`/typed-routes` 和 CLI。`/vite`、`/client` 与实验性 `/x` 需要更新的源码构建。在本仓库运行 `pnpm build:router` 后可通过工作区依赖体验。
 :::
 
 配置后，在 TypeScript 代码中输入路由的 `path` 或 `name`，编辑器就能列出项目里的候选值。直接导入的 router 和 `useRouter()` 都支持，原有导航写法不用改。
@@ -30,7 +30,7 @@ router.push('/pages/index/index')
 
 ## 方式一：viteRouterInfo（推荐） {#vite-plugin}
 
-`viteRouterInfo()` 只做一件事：读取 `pages.json`，把其中的页面信息转为 `virtual:uni-pages`，并按需生成 `typed-router.d.ts`。
+`viteRouterInfo()` 读取 `pages.json`，根据平台条件编译结果生成 `virtual:uni-pages` 和可选的 `typed-router.d.ts`，同时检查配置冲突。
 
 它不扫描 `.vue` / `.uvue`，不读取 `definePage()` 或 `<route>`，不处理 `pages.config.*`，也不会改写 `pages.json`。`pages.json` 是唯一事实来源，因此 uni-app 和 uni-app x 的行为完全一致，也不会与 HBuilderX 争抢文件。
 
@@ -125,6 +125,12 @@ export default createRouter({ routes })
 ```
 
 `@wot-ui/router/client` 只提供 `virtual:uni-pages` / `virtual:wot-pages` 的类型声明；运行时数据由插件注入。`pages` / `subPackages` 会保留 `pages.json` 中的 `name`、`type`、`layout`、`style`、`aliasPath` 等字段。
+
+源码版两个虚拟模块还具名导出 `routes` 和 `tabBar`。`routes` 已拼好主分包路径并标记 `isTabBar`，可以直接传给 `createRouter({ routes })`。默认导出也包含这些字段，类型上保持可选以兼容旧配置。完整示例见[快速上手](./quick-use.md)。
+
+### 配置诊断
+
+插件默认提示重复路径、名称、别名、别名与路径冲突，以及 TabBar 的缺失页面、重复项和带查询或片段的地址。`diagnostics: false` 关闭这组诊断，类型生成器仍保留已有的重名提示。`diagnostics: 'error'` 让错误级诊断中断构建，重复 TabBar 项仅警告。CI 可同时启用 `failOnError: true` 捕获读取和写入异常。也可直接调用 `diagnosePages(config)` 检查内存中的页面配置。
 
 ### 4. 从 uni-helper pages 迁移
 
@@ -270,9 +276,9 @@ router.push({ name: target })
 
 `push`、`replace`、`replaceAll`、`pushTab` 都使用同一套路径和名称候选值。守卫中调用 `next({ name: 'home' })`、返回重定向对象，以及异步返回重定向对象也支持。
 
-目前只描述路径和名称，不校验 `params`、`query` 的业务字段；`pushTab` 的候选值也不会单独过滤成 tabBar 页面，使用时仍需遵守原有跳转限制。同一 TypeScript 项目中的 router 实例共享这份注册信息。
+源码版生成器还写入 `RouterTypeConfig.params` 和 `names`。严格模式下，对象导航按路径模板或对应名称校验参数。例如 `/book/:id/:section?` 的 `id` 必须为字符串，`section` 可选。没有模板的页面仍接受通用 `RouteParams`。字符串导航不校验参数，业务 `query` 字段和 `pushTab` 候选范围仍由业务约束。同一 TypeScript 项目中的 router 实例共享注册信息。
 
-字符串路径支持 `?query`，不支持 `#hash` 片段。运行时不会把片段解析为独立的 hash，也不提供锚点滚动。
+严格类型支持 `?query`，带片段请使用对象的 `hash` 字段并开启 `urlMode: 'structured'`。模板替换仅构造跳转地址，平台仍需能打开对应页面。普通 uni-app 文件页面优先使用固定路径配合 `query`。路由器不提供锚点滚动。
 
 ## 没有提示时怎么排查 {#troubleshooting}
 

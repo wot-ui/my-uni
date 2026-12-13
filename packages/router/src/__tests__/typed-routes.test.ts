@@ -83,6 +83,20 @@ describe('路由类型生成', () => {
     expect(generateRouteTypes({ pages: [{ path: 'pages/home', name }] })).toContain(`name:\n      | ${JSON.stringify(name)}`)
   })
 
+  it('生成必填、可选参数映射和名称到路径映射', () => {
+    const result = generateRouteTypes({
+      pages: [
+        { path: 'pages/detail/:id', name: 'detail' },
+        { path: 'pages/list/:category?', name: 'list' },
+        { path: 'pages/home', name: 'home' },
+      ],
+    })
+    expect(result).toContain('"/pages/detail/:id": { "id": string }')
+    expect(result).toContain('"/pages/list/:category?": { "category"?: string }')
+    expect(result).toContain('"detail": "/pages/detail/:id"')
+    expect(result).toContain('"list": "/pages/list/:category?"')
+  })
+
   it('多行声明经过 Prettier 后保持不变，避免重复生成引起格式抖动', async () => {
     for (const config of [{}, { pages: [{ path: 'pages/home', name: 'home' }, { path: 'pages/other', name: 'other' }] }]) {
       const result = generateRouteTypes(config, { strict: true })
@@ -404,7 +418,7 @@ describe('pages.json 读取', () => {
       pages: [{ path: 'pages/home/index', name: 'home', aliasPath: '/home', style: { navigationBarTitleText: '首页' } }],
       subpackages: [{ root: 'sub', pages: [{ path: 'target', name: 'target' }] }],
     }, 'pages.json')
-    expect(config.pages).toEqual([{ path: 'pages/home/index', name: 'home', aliasPath: '/home' }])
+    expect(config.pages).toEqual([{ path: 'pages/home/index', name: 'home', aliasPath: '/home', style: { navigationBarTitleText: '首页' } }])
     expect(config.subPackages).toEqual([{ root: 'sub', pages: [{ path: 'target', name: 'target' }] }])
     expect(generateRouteTypes(config)).toContain('path:\n      | "/home"\n      | "/pages/home/index"\n      | "/sub/target"')
   })

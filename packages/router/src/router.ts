@@ -2,8 +2,9 @@ import type { App } from 'vue'
 import type { SyncRoute } from './core'
 import type { LocationQuery, Router, RouterOptions } from './types'
 import { unref } from 'vue'
-import { createRouterCore } from './core'
+import { createRouterCore, getRouterInternals } from './core'
 import { routeKey, routerKey } from './keys'
+import { createPlatformRouter } from './platform'
 import { getUrlParams } from './utils'
 
 export { routeKey, routerKey } from './keys'
@@ -11,7 +12,11 @@ export { routeKey, routerKey } from './keys'
 export function createRouter(options: RouterOptions): Router {
   // 旧 uni-app 的页面参数缓存与生命周期保持独立。
   const pageQueries = new WeakMap<object, { fullPath: string | undefined, query: LocationQuery }>()
-  return createRouterCore(options, install)
+  return options.h5Bridge ? createPlatformRouter(options, { install: installLifecycle, pageUrl }) : createRouterCore(options, install, pageUrl)
+
+  function pageUrl(page: { route?: string, $page?: { fullPath?: string } }): string | undefined {
+    return page.$page?.fullPath
+  }
 
   function install(app: App, router: Router, syncRoute: SyncRoute) {
     const { currentRoute } = router
@@ -24,7 +29,16 @@ export function createRouter(options: RouterOptions): Router {
       get: () => unref(currentRoute),
     })
 
-    // Mixin 监听原生页面生命周期，同步路由状态
+    installLifecycle(app, router, syncRoute)
+    const unmount = app.unmount
+    app.unmount = () => {
+      getRouterInternals(router).dispose()
+      app.unmount = unmount
+      unmount.call(app)
+    }
+  }
+
+  function installLifecycle(app: App, _router: Router, syncRoute: SyncRoute) {
     app.mixin({
       onLoad(query: Record<string, any>) {
         if (this.$mpType === 'page') {
@@ -47,15 +61,16 @@ export function createRouter(options: RouterOptions): Router {
     const pages = getCurrentPages()
     const page = pages[pages.length - 1] as any
     if (page && page.route) {
-      const fullPath = page.$page?.fullPath
+      const fullPath = pageUrl(page)
       const cached = pageQueries.get(page)
       const q = query ?? (cached && (!fullPath || fullPath === cached.fullPath)
         ? cached.query
-        : fullPath ? getUrlParams(fullPath) : page.options ?? {})
+        : fullPath ? getUrlParams(options.urlMode === 'structured' ? fullPath.split('#')[0] : fullPath, options.urlMode === 'structured') : page.options ?? {})
       // 即使路由未变化也记录当前页面，避免遗漏同路径、同参数的新实例。
       pageQueries.set(page, { fullPath, query: q })
 
-      syncRoute(`/${page.route}`, q)
+      const fragment = options.urlMode === 'structured' && fullPath?.includes('#') ? fullPath.slice(fullPath.indexOf('#')) : ''
+      syncRoute(`/${page.route.replace(/^\/+/, '')}`, q, fragment)
     }
   }
 }

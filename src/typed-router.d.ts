@@ -52,5 +52,30 @@ declare module '@wot-ui/router' {
       | "home"
       | "router"
       | "router-advanced-protected-target"
+    params: {}
+    names: {
+      "about": "/pages/about/index",
+      "advanced": "/subPages/router/advanced",
+      "advanced-aftereach": "/subPages/router/advanced-aftereach",
+      "advanced-beforeeach": "/subPages/router/advanced-beforeeach",
+      "advanced-guard-async": "/subPages/router/advanced-guard-async",
+      "advanced-guard-remove": "/subPages/router/advanced-guard-remove",
+      "advanced-guard-return": "/subPages/router/advanced-guard-return",
+      "advanced-protected": "/subPages/router/advanced-protected",
+      "advanced-protected-target": "/subPages/router/advanced-protected-target",
+      "api-reference": "/subPages/router/api-reference",
+      "api-reference-back": "/subPages/router/api-reference-back",
+      "ci": "/subPages/ci/index",
+      "create-uni": "/subPages/create-uni/index",
+      "echarts": "/subEcharts/echarts/index",
+      "echartsAsync": "/subAsyncEcharts/asyncEcharts/index",
+      "essentials": "/subPages/router/essentials",
+      "essentials-navigation": "/subPages/router/essentials-navigation",
+      "essentials-params": "/subPages/router/essentials-params",
+      "feedback": "/subPages/feedback/index",
+      "home": "/pages/index/index",
+      "router": "/subPages/router/index",
+      "router-advanced-protected-target": "/subPages/router/router-advanced-protected-target"
+    }
   }
 }

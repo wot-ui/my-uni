@@ -12,11 +12,28 @@ node scripts/prepare-router-x.mjs
 
 脚本构建并 pack 本地库，将 tarball 解包到本示例的 node_modules，仅替换 `@wot-ui/router`；不会链接库源码，也不会升级旧工程依赖。包哈希和路径记在 `unpackage/package-source.json`。路由信息插件 `@wot-ui/router/vite` 和生成器 `@wot-ui/router/typed-routes` 仅用于 Node 构建阶段。
 
-用支持 App Vapor + TypeScript 的 HBuilder 工具链单独打开本目录。Web/微信目前按 SDK 的 VDOM 目标编译；App 选择 Vapor，验证日志中的脚本语言与 bytecode 目标。2026-12-05 的复测使用 `5.36.2026111207-alpha`，不是跨版本最低支持承诺。微信还需要支持路由事件的基础库（官方说明 ≥3.5.5；本轮实际使用 3.18.1）。不要用根目录旧 uni-app CLI 代替 x 编译。
+用支持 App Vapor + TypeScript 的 HBuilder 工具链单独打开本目录。Web/微信目前按 SDK 的 VDOM 目标编译，App 选择 Vapor，验证日志中的脚本语言与 bytecode 目标。本轮使用 `5.36.2026111207-alpha`。微信需要支持路由事件的基础库（官方说明 ≥3.5.5，本轮实际加载 3.18.1 和 3.18.2）。最低版本兼容性仍待验证。不要用根目录旧 uni-app CLI 代替 x 编译。
 
 本目录是独立消费与行为探针，不是完整产品 Demo。正式支持状态和分平台证据见 [实现记录](../../docs/research/router-uni-app-x-implementation.md)。运行原生目标前检查宿主和设备是否被其他测试占用。
 
 全端复测的场景矩阵、目标模式判定和证据要求见 [全端兼容测试计划](../../docs/research/router-uni-app-x-full-platform-test-plan.md)。
+
+2026-12-13 [三端复测](../../docs/research/router-roadmap.md#三端复测)覆盖 Android、iOS 模拟器和微信开发者工具的实例替换、清理、前后台恢复及异常回调。微信两版基础库各通过 11/11 项冒烟和页面栈检查。iOS XCUITest 共 12/12 通过，Android 另验证了末页双返回退出。
+
+2026-12-13 [H5 与 HarmonyOS 复测](../../docs/research/router-roadmap.md#h5-与-harmonyos-复测)已覆盖 H5 R01–R13 和 HarmonyOS API 20 模拟器 R01–R12。HarmonyOS R13 已验证调试宿主指定 Ability 启动、按 scheme 隐式唤起与探针主动导航。发行包外部链接自动直达待测。
+
+## 独立复测
+
+在示例副本中按场景接入探针，分别构建。常规示例不加载这些探针。
+
+- H5 常规示例和探针副本分别在 `127.0.0.1:4173` 和 `127.0.0.1:4174` 根目录提供静态服务。探针在 `app.use(router)` 后调用 `verifyFailures().then(() => { state.trace.push(state.result); return verifyLifecycle('fixture') }).catch(console.error)`，从 `./router` 导入 `state`。使用本机 Chrome 和独立安装的 `puppeteer-core@24.31.0`，在证据目录执行 `NODE_PATH=<依赖目录>/node_modules node <示例目录>/verification/h5.mjs`，再加 `--probes` 执行一次。输出 `h5-smoke.json`、`h5-probe.json` 和各步骤截图。
+- HarmonyOS 调试基座使用上述串行探针，将 `verifyLifecycle('fixture')` 改为 `verifyLifecycle()`。强制停止示例后执行 `hdc shell "aa start -a EntryAbility -b io.dcloud.uniappx -U 'routerxcheck://pages/detail/index?id=direct&text=%E4%B8%AD%E6%96%87%25%26'"`，按实际基座替换包名和 Ability。核对 hilog 的 `appScheme`、`Failures Passed` 和 `Lifecycle Passed`。系统按键使用 `uitest uiInput keyEvent Back` 和 `uitest uiInput keyEvent Home`，结合页面卸载或重新显示日志确认生效。
+- HarmonyOS 隐式唤起需要在临时调试工程 `entry/src/main/module.json5` 的 `EntryAbility.skills` 数组中追加 `{"actions":["ohos.want.action.viewData"],"entities":["entity.system.browsable"],"uris":[{"scheme":"routerxcheck","host":"pages","path":"detail/index"}]}`。重新构建、签名、安装并停止应用，将上一条命令中的 `-a EntryAbility -b io.dcloud.uniappx` 换为 `-A ohos.want.action.viewData`。核对启动日志中的完整 URL 和详情页的 `id=direct`、`text=中文%&`。仅指定 Ability 的测试无法发现协议漏配。
+- 微信导航用常规示例。仅在临时构建目录的 `project.config.json` 配置接口测试号，执行 `cli auto --project <构建目录> --auto-port 9420`。在独立证据目录中使用 `miniprogram-automator@0.12.1` 运行 `NODE_PATH=<依赖目录>/node_modules node <示例目录>/verification/weixin.mjs`，结果写入当前目录的 `weixin-navigation.json`。不同基础库分目录运行，核对实际 `SDKVersion`。另手动点击原生 TabBar、分包链接和左上角返回。
+- 异常检查在 `app.use(router)` 后调用 `./verification/failures` 导出的 `verifyFailures().catch(console.error)`。预期首页显示 `Failures Passed`。Android 可在 `App.uvue` 的 `script setup` 顶层再调用 `./verification/last-page.android` 的 `verifyLastPage()`。末页单次返回保留首页，2 秒内再按一次应退出，核对系统任务移除日志。
+- 微信生命周期检查可在 `main.ts` 串行运行 `verifyFailures().then(() => verifyLifecycle('fixture')).catch(console.error)`。预期 `Lifecycle Passed` 和 `4/2/3/5`。这组固定参数用于验证实例清理，启动 query 另测。在详情页通过胶囊切后台，选择场景 1001 恢复，确认 `hide → show` 后页面 ID、参数与计数未变。
+
+- App 复测 R11–R13 时，在 `main.ts` 中导入 `./verification/lifecycle` 的 `verifyLifecycle`，在 `app.use(router)` 后单独调用 `verifyLifecycle().catch(console.error)`。给测试基座注册 `routerxcheck`，结束应用后用 `routerxcheck://pages/detail/index?id=direct&text=%E4%B8%AD%E6%96%87%25%26` 启动。探针读取 `appScheme`，主动导航并检查监听清理。预期首页显示 `Lifecycle Passed` 和 `2/1/2/5`。
 
 2026-12-05 结果：C 层 204 个测试、类型/制品检查通过；H5 11/11、微信开发者工具 11/11、Android R01–R11/R13 有运行记录、iOS XCUITest 10/10、HarmonyOS 模拟器 R01–R10 通过。真机、低版本基础库、R12 设备运行和 APK/IPA/HAP 发行签名仍未验证；可访问证据见 [`docs/public/verification/router-x/20261205/`](../../docs/public/verification/router-x/20261205/README.md)，原始产物在本示例的 `unpackage/verification/20261205/`。
 

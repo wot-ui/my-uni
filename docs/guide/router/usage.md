@@ -4,7 +4,7 @@
 
 想在输入 `path`、`name` 时看到可选值，可以先按[路径与名称补全](./typed-routes.md)配置类型声明。下方的导航调用方式不变。
 
->注意：这里`name` 和 `params`搭配使用，而`path` 可以与 `query` 一起使用。
+> 1.x 默认用 `name` 配合 `params`、`path` 配合 `query`。重复键取最后一个值，数组编码为逗号分隔的字符串。源码版显式开启 [`urlMode: 'structured'`](./migration-2.0.md) 后可保留重复键、合并命名查询和携带片段。
 
 ### 基础用法
 
@@ -33,7 +33,7 @@ router.push({ path: '/user', navType: 'replace' })
 // 带动画配置
 router.push({ path: '/user', animationType: 'slide-in-right', animationDuration: 300 })
 
-// 带 hash
+// 需先开启 urlMode: 'structured'
 router.push({ path: '/user', hash: '#section' })
 
 </script>
@@ -63,7 +63,7 @@ router?.push('/user')
 | name | `RouteName` | 路由名称；注册类型后提供候选值，默认仍兼容普通字符串 |
 | params | `RouteParams` | 路由参数（与 name 搭配使用） |
 | query | `LocationQuery` | 查询参数（与 path 搭配使用） |
-| hash | `string` | URL hash 值 |
+| hash | `string` | 结构化模式写入 URL，页面滚动由业务处理 |
 | replace | `boolean` | `push` 时是否改用 replace 方式跳转；显式 `navType` 或其他导航方法优先 |
 | navType | `NavType` | 跳转类型：`'push'` \| `'replace'` \| `'replaceAll'` \| `'pushTab'` \| `'back'` |
 | animationType | `AnimationOpenType` / `AnimationBackType` | 普通跳转使用显示动画，`navType: 'back'` 时使用关闭动画；仅 App 支持窗口动画 |

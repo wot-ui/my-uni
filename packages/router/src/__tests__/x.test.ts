@@ -3,6 +3,7 @@ import type { LocationQuery } from '../types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp, defineComponent, h, nextTick, ref } from 'vue'
 import { createMemoryHistory, createRouter as createVueRouter } from 'vue-router'
+import { createRouter as createClassicRouter } from '../index'
 import { createRouter, useRoute, useRouter } from '../x'
 
 interface RouteEvent { path: string, query: LocationQuery }
@@ -13,6 +14,7 @@ const routes = [{ path: '/pages/home', name: 'home' }, { path: '/pages/detail', 
 
 interface NativeRoute {
   path: string
+  fullPath?: string
   query?: LocationQuery
   meta?: Record<string, any>
   matched?: unknown[]
@@ -94,6 +96,42 @@ function emit(path: string, query: LocationQuery = {}) {
   for (const listener of listeners)
     listener({ path, query })
 }
+
+it('bridges the classic H5 first navigation before host installation and detaches on unmount', async () => {
+  const onInitialRoute = vi.fn()
+  const router = createClassicRouter({ routes, h5Bridge: true, onInitialRoute })
+  const app = createApp({ render: () => h('div') })
+  const native = new FakeVueRouter()
+  const stop = router.beforeEach(() => false)
+  router.install(app)
+  app.use(native)
+  expect(native.installSawBridge).toBe(true)
+  expect(await native.push('/pages/detail')).toBe(false)
+  expect(onInitialRoute).not.toHaveBeenCalled()
+  stop()
+  await native.push('/pages/home')
+  await router.isReady()
+  await native.push('/pages/detail')
+  expect(onInitialRoute).toHaveBeenCalledTimes(1)
+  expect(onInitialRoute.mock.calls[0][0].name).toBe('home')
+  app.mount(document.createElement('div'))
+  app.unmount()
+  expect(native.beforeGuards).toHaveLength(0)
+  expect(native.afterGuards).toHaveLength(0)
+})
+
+it('reports first native initialization errors once and keeps subsequent routes usable', async () => {
+  const failure = new Error('initialization failed')
+  const onInitialRoute = vi.fn().mockRejectedValue(failure)
+  const router = createRouter({ routes, onInitialRoute })
+  router.install(createApp({}))
+  disposals.push(router.dispose)
+  emit('pages/home')
+  await expect(router.isReady()).rejects.toBe(failure)
+  emit('pages/detail')
+  expect(router.currentRoute.value.name).toBe('detail')
+  expect(onInitialRoute).toHaveBeenCalledTimes(1)
+})
 
 function mockUniH5Navigation(nativeRouter: {
   push: (to: { path: string, query: Record<string, string> }) => Promise<unknown>
@@ -602,6 +640,47 @@ describe('uni-app x adapter', () => {
     await nativeRouter.push({ path: '/pages/detail', query: { text: '%25' } })
 
     expect(router.currentRoute.value.query).toEqual({ text: '%25' })
+  })
+
+  it('reports the same H5 guard failure to onError and the caller', async () => {
+    const { router, app } = setup()
+    const nativeRouter = new FakeVueRouter()
+    app.use(nativeRouter)
+    mockUniH5Navigation(nativeRouter)
+    const listener = vi.fn()
+    router.onError(listener)
+    const remove = router.beforeEach(() => false)
+    const failure = await router.push('/pages/detail').catch(error => error)
+    expect(failure).toMatchObject({ type: 'aborted' })
+    expect(listener).toHaveBeenCalledTimes(1)
+    expect(listener.mock.calls[0][0]).toBe(failure)
+    remove()
+    vi.mocked(uni.navigateTo).mockImplementation(({ fail }: any) => fail({ errMsg: 'offline' }))
+    await expect(router.push('/pages/detail')).rejects.toMatchObject({ type: 'platformError' })
+  })
+
+  it.each(['中文%&', '%41'])('restores a Uni H5 entry on reload before guards read %s', async (text) => {
+    const { router, app } = setup()
+    const nativeRouter = new FakeVueRouter()
+    const fullPath = `/pages/detail?text=${encodeURIComponent(encodeURIComponent(text))}`
+    const state = { current: fullPath, __type__: 'navigateTo', position: 2 }
+    Object.assign(nativeRouter, { options: { history: { state } } })
+    app.use(nativeRouter)
+    const before = vi.fn()
+    router.beforeEach(before)
+    await nativeRouter.push({ path: '/pages/detail', fullPath, query: { text: encodeURIComponent(text) } })
+    expect(before.mock.calls[0][0].query).toEqual({ text })
+    expect(router.currentRoute.value.query).toEqual({ text })
+  })
+
+  it('keeps literal percent sequences when H5 onLoad decodes a direct URL again', async () => {
+    const { router, app } = setup()
+    const nativeRouter = new FakeVueRouter()
+    app.use(nativeRouter)
+    await nativeRouter.push({ path: '/pages/detail', query: { text: '%41' } })
+    pages = [{ route: 'pages/detail' }]
+    router.syncRoute({ text: 'A' })
+    expect(router.currentRoute.value.query).toEqual({ text: '%41' })
   })
 
   it('keeps cancellation and redirect semantics when Vue Router owns the guard host', async () => {

@@ -41,10 +41,10 @@ export const router = createRouter({
     return router.currentRoute.value
   },
   get pages() {
-    return getCurrentPages().map(page => ({
+    return getCurrentPages().map((page: ProbePage) => ({
       route: page.route ?? '',
       options: page.options ?? {},
-      pageId: (page as any).__wxWebviewId__ ?? null,
+      pageId: page.__wxWebviewId__ ?? null,
     }))
   },
 }
@@ -93,4 +93,10 @@ export async function navigate(action: () => Promise<unknown>) {
     state.result = failure.message
     state.error = String(failure.stack ?? failure)
   }
+}
+
+interface ProbePage {
+  route?: string
+  options?: Record<string, unknown>
+  __wxWebviewId__?: number | string
 }

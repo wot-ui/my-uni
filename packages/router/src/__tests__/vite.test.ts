@@ -129,6 +129,7 @@ describe('viteRouterInfo', () => {
         style: { navigationBarTitleText: '首页' },
       }],
       subPackages: [{ root: 'sub', pages: [{ path: 'target', aliasPath: '/target' }] }],
+      tabBar: { list: [{ pagePath: 'pages/home/index', text: '首页' }] },
     })
     const plugin = viteRouterInfo()
     declare(plugin, root)
@@ -142,7 +143,27 @@ describe('viteRouterInfo', () => {
       expect(code).toContain('"navigationBarTitleText": "首页"')
       expect(code).toContain('"root": "sub"')
       expect(code).toContain('"aliasPath": "/target"')
+      expect(code).toContain('"isTabBar": true')
+      expect(code).toContain('export const routes')
     }
+  })
+
+  it('reports configuration diagnostics and can fail the build explicitly', () => {
+    const root = createProject()
+    writePages(join(root, 'pages.json'), {
+      pages: [{ path: 'pages/home/index', name: 'home' }, { path: 'pages/home/index', name: 'home' }],
+      tabBar: { list: [{ pagePath: 'pages/missing' }] },
+    })
+    const warn = vi.fn()
+    const error = vi.fn()
+    const config = { root, logger: { warn, error } } as unknown as ResolvedConfig
+
+    pluginHooks(viteRouterInfo()).configResolved(config)
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('重复注册'))
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('TabBar 页面'))
+
+    expect(() => pluginHooks(viteRouterInfo({ diagnostics: 'error', failOnError: true })).configResolved(config))
+      .toThrow(/重复注册/)
   })
 
   it.each([
