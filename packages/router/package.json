@@ -1,7 +1,7 @@
 {
   "name": "@wot-ui/router",
   "type": "module",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "packageManager": "pnpm@9.9.0",
   "description": "轻量级 uni-app vue3 路由库",
   "license": "MIT",
@@ -61,10 +61,8 @@
       "types": "./client.d.ts"
     }
   },
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "module": "dist/index.mjs",
-  "unpkg": "dist/index.global.js",
-  "jsdelivr": "dist/index.global.js",
   "types": "dist/index.d.mts",
   "bin": {
     "wot-router-types": "./bin/wot-router-types.mjs"

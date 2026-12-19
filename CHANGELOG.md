@@ -1,6 +1,20 @@
 # 更新日志 
 
 
+## [1.3.0](https://github.com/wot-ui/my-uni/compare/v1.2.0...v1.3.0) (2026-12-19)
+
+
+### ✨ Features | 新功能
+
+* 新增实验性 `@wot-ui/router/x`，支持 uni-app x 命名导航、守卫、路由事件同步和实例清理。默认入口继续服务 uni-app。
+* 新增 `@wot-ui/router/vite`、`@wot-ui/router/client` 和 `wot-router-types`，可读取现有 pages.json 并生成路由类型。
+
+### 🐛 Bug Fixes | Bug 修复
+
+* 保留动画类型兼容性，修复 H5 守卫重定向时的 replace 历史记录和 Vite 配置恢复问题。
+
+[合并记录](https://github.com/wot-ui/my-uni/pull/15) · [各端验证范围](https://github.com/wot-ui/my-uni/blob/main/examples/router-x/README.md)
+
 ## [1.2.0](https://github.com/wot-ui/my-uni/compare/v1.1.2...v1.2.0) (2026-10-26)
 
 

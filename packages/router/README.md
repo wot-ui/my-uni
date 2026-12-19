@@ -32,7 +32,7 @@ My Uni
 
 ## uni-app x 探索入口
 
-本分支新增实验性 `@wot-ui/router/x`，与默认入口共享导航核心，使用 uni-app x 路由事件同步状态。默认入口继续用于旧 uni-app。接入方式、生命周期差异和验证范围见仓库中的 [Router x 示例](../../examples/router-x/README.md)。
+从 1.3.0 起提供实验性 `@wot-ui/router/x`，与默认入口共享导航核心，使用 uni-app x 路由事件同步状态。默认入口继续用于旧 uni-app。接入方式、生命周期差异和验证范围见仓库中的 [Router x 示例](https://github.com/wot-ui/my-uni/blob/main/examples/router-x/README.md)。
 
 `@wot-ui/router/vite` 提供只读的 `viteRouterInfo()`。它读取现有的 `pages.json`，提供 `virtual:uni-pages` / `virtual:wot-pages`，并按需生成路由类型；不会扫描页面、改写 `pages.json` 或处理 `pages.config.*`。uni-app 和 uni-app x 共用同一套行为：
 
